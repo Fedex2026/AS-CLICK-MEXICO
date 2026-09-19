@@ -2,7 +2,15 @@
 
  
 
+ 
+
+ 
+
  Cambia estos dos números por los reales.
+
+ 
+
+ 
 
  
 
@@ -10,7 +18,15 @@
 
  
 
+ 
+
+ 
+
  52 + lada + número
+
+ 
+
+ 
 
  
 
@@ -18,7 +34,15 @@
 
  
 
+ 
+
+ 
+
  */
+
+ 
+
+ 
 
  
 
@@ -26,7 +50,15 @@ const TELEFONO_CABINA = "525519750497";
 
  
 
+ 
+
+ 
+
 const PRECIO_MEMBRESIA_AS_CLICK = 1000;
+
+ 
+
+ 
 
  
 
@@ -34,7 +66,15 @@ const PRECIOS_SERVICIOS_AS_CLICK = {
 
  
 
+ 
+
+ 
+
   miembro: { ajustador: 500, abogado: 900, "auxilio vial": 190 },
+
+ 
+
+ 
 
  
 
@@ -42,7 +82,15 @@ const PRECIOS_SERVICIOS_AS_CLICK = {
 
  
 
+ 
+
+ 
+
 };
+
+ 
+
+ 
 
  
 
@@ -50,7 +98,15 @@ function obtenerCostoServicioCliente(servicio) {
 
  
 
+ 
+
+ 
+
   const tipo = String(servicio || "").trim().toLowerCase().normalize("NFD")
+
+ 
+
+ 
 
  
 
@@ -58,7 +114,15 @@ function obtenerCostoServicioCliente(servicio) {
 
  
 
+ 
+
+ 
+
   if (tipo === "grua") return null;
+
+ 
+
+ 
 
  
 
@@ -66,11 +130,23 @@ function obtenerCostoServicioCliente(servicio) {
 
  
 
+ 
+
+ 
+
   return (esMiembro ? PRECIOS_SERVICIOS_AS_CLICK.miembro : PRECIOS_SERVICIOS_AS_CLICK.publico)[tipo] ?? null;
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -78,7 +154,15 @@ function formatearCostoServicioCliente(servicio) {
 
  
 
+ 
+
+ 
+
   const costo = obtenerCostoServicioCliente(servicio);
+
+ 
+
+ 
 
  
 
@@ -86,7 +170,15 @@ function formatearCostoServicioCliente(servicio) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -94,7 +186,15 @@ function actualizarPreciosServiciosCliente() {
 
  
 
+ 
+
+ 
+
   const precios = { precioServicioAjustador:"Ajustador", precioServicioAbogado:"Abogado", precioServicioAuxilio:"Auxilio vial", precioServicioGrua:"Grúa" };
+
+ 
+
+ 
 
  
 
@@ -102,7 +202,15 @@ function actualizarPreciosServiciosCliente() {
 
  
 
+ 
+
+ 
+
   const membresia=document.getElementById("precioMembresiaAsClick");
+
+ 
+
+ 
 
  
 
@@ -110,7 +218,15 @@ function actualizarPreciosServiciosCliente() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -118,7 +234,15 @@ const TELEFONO_EMERGENCIAS = "525585373051";
 
  
 
+ 
+
+ 
+
 const TELEFONO_ASESOR = "525519750497";
+
+ 
+
+ 
 
  
 
@@ -126,11 +250,23 @@ const TELEFONO_ASESOR = "525519750497";
 
  
 
+ 
+
+ 
+
   VARIABLES
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -138,7 +274,15 @@ let seccionActual = "inicio";
 
  
 
+ 
+
+ 
+
 let usuarioActual = null;
+
+ 
+
+ 
 
  
 
@@ -146,7 +290,15 @@ let historialServicios = [];
 
  
 
+ 
+
+ 
+
 let vehiculosUsuario = [];
+
+ 
+
+ 
 
  
 
@@ -154,7 +306,15 @@ let notificacionesActuales = [];
 
  
 
+ 
+
+ 
+
 let cancelarEscuchaNotificaciones = null;
+
+ 
+
+ 
 
  
 
@@ -162,7 +322,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   nombre: "Usuario",
+
+ 
+
+ 
 
  
 
@@ -170,7 +338,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   correo: "",
+
+ 
+
+ 
 
  
 
@@ -178,7 +354,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   tieneMembresia: false,
+
+ 
+
+ 
 
  
 
@@ -186,7 +370,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   estadoMembresia: "sin_membresia",
+
+ 
+
+ 
 
  
 
@@ -194,7 +386,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   vigencia: "",
+
+ 
+
+ 
 
  
 
@@ -202,7 +402,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   puedeUsarAlertas: false,
+
+ 
+
+ 
 
  
 
@@ -210,7 +418,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   afiliacionGremial: "ninguna",
+
+ 
+
+ 
 
  
 
@@ -218,7 +434,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   numeroEstampaAcme: "",
+
+ 
+
+ 
 
  
 
@@ -226,7 +450,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   subMarca: "",
+
+ 
+
+ 
 
  
 
@@ -234,7 +466,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
   placas: "",
+
+ 
+
+ 
 
  
 
@@ -242,11 +482,23 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
 };
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -254,7 +506,15 @@ let perfilActual = {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -262,7 +522,15 @@ let auth = null;
 
  
 
+ 
+
+ 
+
 let db = null;
+
+ 
+
+ 
 
  
 
@@ -270,7 +538,15 @@ let firebaseSignOut = null;
 
  
 
+ 
+
+ 
+
 let firestoreDoc = null;
+
+ 
+
+ 
 
  
 
@@ -278,7 +554,15 @@ let firestoreGetDoc = null;
 
  
 
+ 
+
+ 
+
 let firestoreSetDoc = null;
+
+ 
+
+ 
 
  
 
@@ -286,7 +570,15 @@ let firestoreCollection = null;
 
  
 
+ 
+
+ 
+
 let firestoreQuery = null;
+
+ 
+
+ 
 
  
 
@@ -294,7 +586,15 @@ let firestoreWhere = null;
 
  
 
+ 
+
+ 
+
 let firestoreGetDocs = null;
+
+ 
+
+ 
 
  
 
@@ -302,7 +602,15 @@ let firestoreAddDoc = null;
 
  
 
+ 
+
+ 
+
 let firestoreServerTimestamp = null;
+
+ 
+
+ 
 
  
 
@@ -310,7 +618,15 @@ let firestoreOnSnapshot = null;
 
  
 
+ 
+
+ 
+
 let firestoreUpdateDoc = null;
+
+ 
+
+ 
 
  
 
@@ -318,7 +634,15 @@ let firestoreDeleteDoc = null;
 
  
 
+ 
+
+ 
+
 let firestoreRunTransaction = null;
+
+ 
+
+ 
 
  
 
@@ -326,20 +650,41 @@ let cancelarEscuchaCotizacionesGrua = null;
 
  
 
+ 
+
+ 
+
 let solicitudCotizacionGruaActual = null;
+
+ 
+
+ 
 
  
 
 // Solo para el flujo de Grúa: conserva la ubicación GPS actual mientras se cotiza.
 
+ 
+
 let ubicacionGruaActual = "";
+
+ 
 
 let ubicacionGruaObteniendo = false;
 
+ 
+
 // Solo para Destino de Grúa: dirección seleccionada y coordenadas GPS.
+
 let destinoGruaSeleccionado = { direccion: "", latitud: null, longitud: null };
+
 let temporizadorAutocompleteDestinoGrua = null;
+
 let controladorAutocompleteDestinoGrua = null;
+
+ 
+
+ 
 
  
 
@@ -347,7 +692,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -355,7 +708,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     const authModule = await import(
+
+ 
+
+ 
 
  
 
@@ -363,7 +724,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -371,11 +740,23 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
       "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js"
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -383,7 +764,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     db = firebaseConfigModule.db;
+
+ 
+
+ 
 
  
 
@@ -391,7 +780,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreDoc = firestoreModule.doc;
+
+ 
+
+ 
 
  
 
@@ -399,7 +796,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreSetDoc = firestoreModule.setDoc;
+
+ 
+
+ 
 
  
 
@@ -407,7 +812,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreQuery = firestoreModule.query;
+
+ 
+
+ 
 
  
 
@@ -415,7 +828,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreGetDocs = firestoreModule.getDocs;
+
+ 
+
+ 
 
  
 
@@ -423,7 +844,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreServerTimestamp = firestoreModule.serverTimestamp;
+
+ 
+
+ 
 
  
 
@@ -431,7 +860,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreUpdateDoc = firestoreModule.updateDoc;
+
+ 
+
+ 
 
  
 
@@ -439,7 +876,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     firestoreRunTransaction = firestoreModule.runTransaction;
+
+ 
+
+ 
 
  
 
@@ -447,7 +892,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
       if (!user) {
+
+ 
+
+ 
 
  
 
@@ -455,11 +908,23 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
         return;
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -467,7 +932,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
       try {
+
+ 
+
+ 
 
  
 
@@ -475,7 +948,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
         await cargarHistorialServicios();
+
+ 
+
+ 
 
  
 
@@ -483,7 +964,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
         iniciarEscuchaNotificaciones(user.uid);
+
+ 
+
+ 
 
  
 
@@ -491,7 +980,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
         console.error("Error al cargar los datos del usuario:", error);
+
+ 
+
+ 
 
  
 
@@ -499,7 +996,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
         mostrarModal(
+
+ 
+
+ 
 
  
 
@@ -507,7 +1012,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
           "No fue posible cargar tu perfil",
+
+ 
+
+ 
 
  
 
@@ -515,7 +1028,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
         );
+
+ 
+
+ 
 
  
 
@@ -523,11 +1044,23 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     });
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -535,7 +1068,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     mostrarModal(
+
+ 
+
+ 
 
  
 
@@ -543,7 +1084,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
       "Problema de conexión",
+
+ 
+
+ 
 
  
 
@@ -551,7 +1100,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -559,11 +1116,23 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -571,7 +1140,15 @@ async function iniciarFirebase() {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -579,7 +1156,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   const referenciaUsuario = firestoreDoc(db, "usuarios", user.uid);
+
+ 
+
+ 
 
  
 
@@ -587,7 +1172,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   const datosUsuario = documentoUsuario.exists()
+
+ 
+
+ 
 
  
 
@@ -595,7 +1188,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
     : {};
+
+ 
+
+ 
 
  
 
@@ -603,7 +1204,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   const datosCombinados = combinarUsuarioYMembresia(
+
+ 
+
+ 
 
  
 
@@ -611,7 +1220,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
     datosUsuario,
+
+ 
+
+ 
 
  
 
@@ -619,7 +1236,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -627,7 +1252,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   // Mantiene usuarios/{uid} como fuente principal del Dashboard.
+
+ 
+
+ 
 
  
 
@@ -635,7 +1268,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   // adquirió una membresía después de haber creado su cuenta.
+
+ 
+
+ 
 
  
 
@@ -643,7 +1284,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
     referenciaUsuario,
+
+ 
+
+ 
 
  
 
@@ -651,7 +1300,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
       ...datosCombinados,
+
+ 
+
+ 
 
  
 
@@ -659,7 +1316,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
       correo: datosCombinados.correo || user.email || "",
+
+ 
+
+ 
 
  
 
@@ -667,7 +1332,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
         datosCombinados.nombre ||
+
+ 
+
+ 
 
  
 
@@ -675,7 +1348,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
         obtenerNombreCorreo(user.email) ||
+
+ 
+
+ 
 
  
 
@@ -683,7 +1364,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
       actualizadoEn: firestoreServerTimestamp()
+
+ 
+
+ 
 
  
 
@@ -691,7 +1380,15 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
     { merge: true }
+
+ 
+
+ 
 
  
 
@@ -699,11 +1396,23 @@ async function cargarDatosUsuario(user) {
 
  
 
+ 
+
+ 
+
   actualizarDatosPantalla(perfilActual);
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -711,7 +1420,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
   const numero =
+
+ 
+
+ 
 
  
 
@@ -719,7 +1436,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     datosUsuario.numeroMembresia ||
+
+ 
+
+ 
 
  
 
@@ -727,7 +1452,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     "";
+
+ 
+
+ 
 
  
 
@@ -735,7 +1468,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     const directa = await firestoreGetDoc(
+
+ 
+
+ 
 
  
 
@@ -743,7 +1484,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -751,7 +1500,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
       return {
+
+ 
+
+ 
 
  
 
@@ -759,7 +1516,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
         ...directa.data()
+
+ 
+
+ 
 
  
 
@@ -767,11 +1532,23 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     }
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -779,7 +1556,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     ["uidUsuario", user.uid],
+
+ 
+
+ 
 
  
 
@@ -787,7 +1572,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
   ];
+
+ 
+
+ 
 
  
 
@@ -795,7 +1588,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     if (!valor) continue;
+
+ 
+
+ 
 
  
 
@@ -803,7 +1604,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
       firestoreCollection(db, "membresias"),
+
+ 
+
+ 
 
  
 
@@ -811,7 +1620,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -819,7 +1636,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     if (!resultado.empty) {
+
+ 
+
+ 
 
  
 
@@ -827,7 +1652,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
       return {
+
+ 
+
+ 
 
  
 
@@ -835,7 +1668,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
         ...documento.data()
+
+ 
+
+ 
 
  
 
@@ -843,11 +1684,23 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
     }
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -855,7 +1708,15 @@ async function buscarMembresiaVinculada(user, datosUsuario) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -863,7 +1724,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
   const datosMembresia = membresia || {};
+
+ 
+
+ 
 
  
 
@@ -871,7 +1740,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     usuario.numeroMiembro ||
+
+ 
+
+ 
 
  
 
@@ -879,7 +1756,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     usuario.numeroSocio ||
+
+ 
+
+ 
 
  
 
@@ -887,7 +1772,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     datosMembresia.numeroMiembro ||
+
+ 
+
+ 
 
  
 
@@ -895,7 +1788,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     "";
+
+ 
+
+ 
 
  
 
@@ -903,7 +1804,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     datosMembresia.estadoMembresia ||
+
+ 
+
+ 
 
  
 
@@ -911,7 +1820,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     datosMembresia.estado ||
+
+ 
+
+ 
 
  
 
@@ -919,11 +1836,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     (numeroMiembro ? "activa" : "sin_membresia")
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -931,7 +1860,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     !["cancelada", "vencida", "sin_membresia"].includes(estadoMembresia);
+
+ 
+
+ 
 
  
 
@@ -939,7 +1876,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
   return {
+
+ 
+
+ 
 
  
 
@@ -947,7 +1892,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     nombre:
+
+ 
+
+ 
 
  
 
@@ -955,7 +1908,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.nombreRegistro ||
+
+ 
+
+ 
 
  
 
@@ -963,11 +1924,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       obtenerNombreCorreo(user.email) ||
 
  
 
+ 
+
+ 
+
       "Usuario",
+
+ 
+
+ 
 
  
 
@@ -975,7 +1948,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.telefono ||
+
+ 
+
+ 
 
  
 
@@ -983,7 +1964,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -991,7 +1980,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.correo ||
+
+ 
+
+ 
 
  
 
@@ -999,11 +1996,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       user.email ||
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1011,7 +2020,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.tipoCliente ||
+
+ 
+
+ 
 
  
 
@@ -1019,7 +2036,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       "particular",
+
+ 
+
+ 
 
  
 
@@ -1027,7 +2052,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     numeroMiembro: tieneMembresia ? numeroMiembro : "",
+
+ 
+
+ 
 
  
 
@@ -1035,7 +2068,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     tipoMembresia:
+
+ 
+
+ 
 
  
 
@@ -1043,7 +2084,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.plan ||
+
+ 
+
+ 
 
  
 
@@ -1051,7 +2100,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       (tieneMembresia ? usuario.tipoCliente || "particular" : ""),
+
+ 
+
+ 
 
  
 
@@ -1059,7 +2116,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.vigencia ||
+
+ 
+
+ 
 
  
 
@@ -1067,7 +2132,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.vigencia ||
+
+ 
+
+ 
 
  
 
@@ -1075,7 +2148,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1083,7 +2164,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     puedeUsarAlertas: tieneMembresia,
+
+ 
+
+ 
 
  
 
@@ -1091,7 +2180,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.marca ||
+
+ 
+
+ 
 
  
 
@@ -1099,7 +2196,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.marcaRegistro ||
+
+ 
+
+ 
 
  
 
@@ -1107,7 +2212,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
     subMarca:
+
+ 
+
+ 
 
  
 
@@ -1115,7 +2228,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.submarca ||
+
+ 
+
+ 
 
  
 
@@ -1123,7 +2244,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       vehiculoUsuario.submarca ||
+
+ 
+
+ 
 
  
 
@@ -1131,7 +2260,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1139,7 +2276,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.color ||
+
+ 
+
+ 
 
  
 
@@ -1147,11 +2292,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.colorRegistro ||
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1159,7 +2316,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.placas ||
+
+ 
+
+ 
 
  
 
@@ -1167,11 +2332,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.placasRegistro ||
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1179,7 +2356,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       usuario.serie ||
+
+ 
+
+ 
 
  
 
@@ -1187,11 +2372,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       datosMembresia.serieRegistro ||
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1199,7 +2396,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       marca:
+
+ 
+
+ 
 
  
 
@@ -1207,7 +2412,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         vehiculoUsuario.marca ||
+
+ 
+
+ 
 
  
 
@@ -1215,7 +2428,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         "",
+
+ 
+
+ 
 
  
 
@@ -1223,7 +2444,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         usuario.subMarca ||
+
+ 
+
+ 
 
  
 
@@ -1231,7 +2460,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         vehiculoUsuario.subMarca ||
+
+ 
+
+ 
 
  
 
@@ -1239,11 +2476,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         datosMembresia.subMarcaRegistro ||
 
  
 
+ 
+
+ 
+
         "",
+
+ 
+
+ 
 
  
 
@@ -1251,7 +2500,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         usuario.color ||
+
+ 
+
+ 
 
  
 
@@ -1259,11 +2516,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         datosMembresia.colorRegistro ||
 
  
 
+ 
+
+ 
+
         "",
+
+ 
+
+ 
 
  
 
@@ -1271,7 +2540,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         usuario.placas ||
+
+ 
+
+ 
 
  
 
@@ -1279,7 +2556,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         datosMembresia.placasRegistro ||
+
+ 
+
+ 
 
  
 
@@ -1287,7 +2572,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
       serie:
+
+ 
+
+ 
 
  
 
@@ -1295,7 +2588,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         vehiculoUsuario.serie ||
+
+ 
+
+ 
 
  
 
@@ -1303,7 +2604,15 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
         ""
+
+ 
+
+ 
 
  
 
@@ -1311,11 +2620,23 @@ function combinarUsuarioYMembresia(user, usuario = {}, membresia = null) {
 
  
 
+ 
+
+ 
+
   };
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -1323,7 +2644,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
   const vehiculo = datos.vehiculoPrincipal || {};
+
+ 
+
+ 
 
  
 
@@ -1331,7 +2660,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     nombre:
+
+ 
+
+ 
 
  
 
@@ -1339,7 +2676,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       user.displayName ||
+
+ 
+
+ 
 
  
 
@@ -1347,7 +2692,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       "Usuario",
+
+ 
+
+ 
 
  
 
@@ -1355,7 +2708,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     correo: datos.correo || user.email || "",
+
+ 
+
+ 
 
  
 
@@ -1363,7 +2724,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     tieneMembresia: datos.tieneMembresia === true,
+
+ 
+
+ 
 
  
 
@@ -1371,7 +2740,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       datos.numeroMiembro ||
+
+ 
+
+ 
 
  
 
@@ -1379,11 +2756,23 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       datos.numeroMembresia ||
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -1391,7 +2780,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       datos.estadoMembresia ||
+
+ 
+
+ 
 
  
 
@@ -1399,7 +2796,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     ),
+
+ 
+
+ 
 
  
 
@@ -1407,7 +2812,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     vigencia: formatearVigencia(
+
+ 
+
+ 
 
  
 
@@ -1415,7 +2828,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     ),
+
+ 
+
+ 
 
  
 
@@ -1423,7 +2844,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       datos.tarifa ||
+
+ 
+
+ 
 
  
 
@@ -1431,7 +2860,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     puedeUsarAlertas:
+
+ 
+
+ 
 
  
 
@@ -1439,7 +2876,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       normalizarEstado(datos.estadoMembresia || "activa") === "activa",
+
+ 
+
+ 
 
  
 
@@ -1447,7 +2892,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     afiliacionGremial: datos.afiliacionGremial || "ninguna",
+
+ 
+
+ 
 
  
 
@@ -1455,7 +2908,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     numeroEstampaAcme: datos.numeroEstampaAcme || "",
+
+ 
+
+ 
 
  
 
@@ -1463,7 +2924,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     subMarca:
+
+ 
+
+ 
 
  
 
@@ -1471,7 +2940,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       datos.submarca ||
+
+ 
+
+ 
 
  
 
@@ -1479,7 +2956,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
       vehiculo.submarca ||
+
+ 
+
+ 
 
  
 
@@ -1487,7 +2972,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     color: datos.color || vehiculo.color || "",
+
+ 
+
+ 
 
  
 
@@ -1495,7 +2988,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
     serie: datos.serie || vehiculo.serie || ""
+
+ 
+
+ 
 
  
 
@@ -1503,7 +3004,15 @@ function construirPerfilDashboard(user, datos) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -1511,7 +3020,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
   perfilActual = {
+
+ 
+
+ 
 
  
 
@@ -1519,7 +3036,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
       user.displayName ||
+
+ 
+
+ 
 
  
 
@@ -1527,7 +3052,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
       "Usuario",
+
+ 
+
+ 
 
  
 
@@ -1535,7 +3068,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     correo: user.email || "",
+
+ 
+
+ 
 
  
 
@@ -1543,7 +3084,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     tieneMembresia: false,
+
+ 
+
+ 
 
  
 
@@ -1551,7 +3100,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     estadoMembresia: "sin_membresia",
+
+ 
+
+ 
 
  
 
@@ -1559,7 +3116,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     vigencia: "",
+
+ 
+
+ 
 
  
 
@@ -1567,7 +3132,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     puedeUsarAlertas: false,
+
+ 
+
+ 
 
  
 
@@ -1575,7 +3148,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     subMarca: "",
+
+ 
+
+ 
 
  
 
@@ -1583,7 +3164,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
     placas: "",
+
+ 
+
+ 
 
  
 
@@ -1591,7 +3180,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -1599,7 +3196,15 @@ function cargarDatosBasicos(user) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -1607,7 +3212,15 @@ function obtenerNombreCorreo(correo) {
 
  
 
+ 
+
+ 
+
   if (!correo) return "";
+
+ 
+
+ 
 
  
 
@@ -1615,7 +3228,15 @@ function obtenerNombreCorreo(correo) {
 
  
 
+ 
+
+ 
+
   return nombre
+
+ 
+
+ 
 
  
 
@@ -1623,7 +3244,15 @@ function obtenerNombreCorreo(correo) {
 
  
 
+ 
+
+ 
+
     .replace(/\b\w/g, letra =>
+
+ 
+
+ 
 
  
 
@@ -1631,11 +3260,23 @@ function obtenerNombreCorreo(correo) {
 
  
 
+ 
+
+ 
+
     );
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -1643,7 +3284,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
   const valor = String(estado || "")
+
+ 
+
+ 
 
  
 
@@ -1651,7 +3300,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
     .toLowerCase()
+
+ 
+
+ 
 
  
 
@@ -1659,7 +3316,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
   const equivalencias = {
+
+ 
+
+ 
 
  
 
@@ -1667,7 +3332,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
     active: "activa",
+
+ 
+
+ 
 
  
 
@@ -1675,7 +3348,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
     asignado: "activa",
+
+ 
+
+ 
 
  
 
@@ -1683,7 +3364,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
     vigente: "activa",
+
+ 
+
+ 
 
  
 
@@ -1691,11 +3380,23 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
     vencido: "vencida"
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -1703,7 +3404,15 @@ function normalizarEstado(estado) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -1711,11 +3420,23 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
   if (!valor) return "";
 
  
 
+ 
+
+ 
+
   if (
+
+ 
+
+ 
 
  
 
@@ -1723,11 +3444,23 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
     typeof valor.toDate === "function"
 
  
 
+ 
+
+ 
+
   ) {
+
+ 
+
+ 
 
  
 
@@ -1735,7 +3468,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
       .toDate()
+
+ 
+
+ 
 
  
 
@@ -1743,7 +3484,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
         "es-MX",
+
+ 
+
+ 
 
  
 
@@ -1751,7 +3500,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
           day: "2-digit",
+
+ 
+
+ 
 
  
 
@@ -1759,7 +3516,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
           year: "numeric"
+
+ 
+
+ 
 
  
 
@@ -1767,11 +3532,23 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
       );
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -1779,7 +3556,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
   if (!texto) return "";
+
+ 
+
+ 
 
  
 
@@ -1787,7 +3572,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
     const fecha = new Date(texto);
+
+ 
+
+ 
 
  
 
@@ -1795,7 +3588,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
       return fecha.toLocaleDateString(
+
+ 
+
+ 
 
  
 
@@ -1803,7 +3604,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
         {
+
+ 
+
+ 
 
  
 
@@ -1811,7 +3620,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
           month: "long",
+
+ 
+
+ 
 
  
 
@@ -1819,7 +3636,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
         }
+
+ 
+
+ 
 
  
 
@@ -1827,11 +3652,23 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
     }
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -1839,11 +3676,23 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -1851,7 +3700,15 @@ function formatearVigencia(valor) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -1859,7 +3716,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarPreciosServiciosCliente();
+
+ 
+
+ 
 
  
 
@@ -1867,7 +3732,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const esMiembroActivo =
+
+ 
+
+ 
 
  
 
@@ -1875,11 +3748,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.estadoMembresia === "activa";
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1887,7 +3772,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     `Hola, ${perfil.nombre}`
+
+ 
+
+ 
 
  
 
@@ -1895,7 +3788,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1903,7 +3804,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.nombre
+
+ 
+
+ 
 
  
 
@@ -1911,7 +3820,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1919,7 +3836,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.nombre
+
+ 
+
+ 
 
  
 
@@ -1927,7 +3852,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       .charAt(0)
+
+ 
+
+ 
 
  
 
@@ -1935,11 +3868,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1947,7 +3892,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -1955,7 +3908,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.numeroMiembro ||
+
+ 
+
+ 
 
  
 
@@ -1963,7 +3924,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -1971,11 +3940,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1983,7 +3964,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     obtenerTextoEstado(perfil)
+
+ 
+
+ 
 
  
 
@@ -1991,7 +3980,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -1999,7 +3996,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -2007,7 +4012,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.vigencia ||
+
+ 
+
+ 
 
  
 
@@ -2015,7 +4028,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -2023,11 +4044,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2035,7 +4068,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -2043,7 +4084,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.tipoMembresia ||
+
+ 
+
+ 
 
  
 
@@ -2051,7 +4100,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
             perfil.tipoCliente
+
+ 
+
+ 
 
  
 
@@ -2059,7 +4116,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -2067,11 +4132,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2079,11 +4156,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
 
  
 
+ 
+
+ 
+
       ? (
+
+ 
+
+ 
 
  
 
@@ -2091,11 +4180,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           "AS CLICK"
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -2103,11 +4204,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2115,11 +4228,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
 
  
 
+ 
+
+ 
+
       ? (
+
+ 
+
+ 
 
  
 
@@ -2127,7 +4252,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           "PENDIENTE"
+
+ 
+
+ 
 
  
 
@@ -2135,7 +4268,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       : "No aplica"
+
+ 
+
+ 
 
  
 
@@ -2143,7 +4284,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2151,7 +4300,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -2159,7 +4316,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.vigencia ||
+
+ 
+
+ 
 
  
 
@@ -2167,7 +4332,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -2175,7 +4348,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -2183,7 +4364,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -2191,7 +4380,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -2199,11 +4396,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     if (esMiembroActivo) {
 
  
 
+ 
+
+ 
+
       badge.textContent =
+
+ 
+
+ 
 
  
 
@@ -2211,11 +4420,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     } else if (perfil.tieneMembresia) {
 
  
 
+ 
+
+ 
+
       badge.textContent =
+
+ 
+
+ 
 
  
 
@@ -2223,7 +4444,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     } else {
+
+ 
+
+ 
 
  
 
@@ -2231,7 +4460,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         "Cliente sin membresía";
+
+ 
+
+ 
 
  
 
@@ -2239,7 +4476,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -2247,7 +4492,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -2255,7 +4508,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -2263,7 +4524,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     estadoPrincipal.classList.toggle(
+
+ 
+
+ 
 
  
 
@@ -2271,7 +4540,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       !esMiembroActivo
+
+ 
+
+ 
 
  
 
@@ -2279,7 +4556,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -2287,7 +4572,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarPerfilPantalla(perfil);
+
+ 
+
+ 
 
  
 
@@ -2295,11 +4588,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.puedeUsarAlertas
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -2307,7 +4612,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -2315,7 +4628,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -2323,7 +4644,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     tituloMembresia.textContent =
+
+ 
+
+ 
 
  
 
@@ -2331,7 +4660,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         ? "Información de tu membresía"
+
+ 
+
+ 
 
  
 
@@ -2339,7 +4676,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -2347,7 +4692,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -2355,7 +4708,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -2363,7 +4724,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     beneficiosTexto.textContent =
+
+ 
+
+ 
 
  
 
@@ -2371,7 +4740,15 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         ? "Consulta los beneficios incluidos en tu membresía activa."
+
+ 
+
+ 
 
  
 
@@ -2379,11 +4756,23 @@ function actualizarDatosPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -2391,7 +4780,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const contenedor = document.getElementById("affiliationLogos");
+
+ 
+
+ 
 
  
 
@@ -2399,7 +4796,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const logoAcme = document.getElementById("logoAcme");
+
+ 
+
+ 
 
  
 
@@ -2407,7 +4812,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const afiliaciones = perfil?.afiliaciones || {};
+
+ 
+
+ 
 
  
 
@@ -2415,7 +4828,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const montecActivo =
+
+ 
+
+ 
 
  
 
@@ -2423,11 +4844,23 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     seleccion === "montec" ||
 
  
 
+ 
+
+ 
+
     seleccion === "ambos";
+
+ 
+
+ 
 
  
 
@@ -2435,7 +4868,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     afiliaciones?.acme?.activo === true ||
+
+ 
+
+ 
 
  
 
@@ -2443,7 +4884,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     seleccion === "ambos";
+
+ 
+
+ 
 
  
 
@@ -2451,7 +4900,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   logoAcme.hidden = !acmeActivo;
+
+ 
+
+ 
 
  
 
@@ -2459,7 +4916,15 @@ function actualizarAfiliacionesPantalla(perfil) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -2467,7 +4932,15 @@ function actualizarTexto(id, texto) {
 
  
 
+ 
+
+ 
+
   const elemento =
+
+ 
+
+ 
 
  
 
@@ -2475,7 +4948,15 @@ function actualizarTexto(id, texto) {
 
  
 
+ 
+
+ 
+
   if (elemento) {
+
+ 
+
+ 
 
  
 
@@ -2483,11 +4964,23 @@ function actualizarTexto(id, texto) {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -2495,7 +4988,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
   if (!perfil.tieneMembresia) {
+
+ 
+
+ 
 
  
 
@@ -2503,7 +5004,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -2511,7 +5020,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
     activa: "ACTIVA",
+
+ 
+
+ 
 
  
 
@@ -2519,7 +5036,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
     disponible: "ACTIVA",
+
+ 
+
+ 
 
  
 
@@ -2527,7 +5052,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
     pendiente_activacion: "PENDIENTE",
+
+ 
+
+ 
 
  
 
@@ -2535,11 +5068,23 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
     cancelada: "CANCELADA"
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -2547,7 +5092,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
     textos[perfil.estadoMembresia] ||
+
+ 
+
+ 
 
  
 
@@ -2555,7 +5108,15 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
       .replace(/_/g, " ")
+
+ 
+
+ 
 
  
 
@@ -2563,11 +5124,23 @@ function obtenerTextoEstado(perfil) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -2575,7 +5148,15 @@ function obtenerTipoClienteTexto(tipo) {
 
  
 
+ 
+
+ 
+
   return tipo === "servicio_publico"
+
+ 
+
+ 
 
  
 
@@ -2583,7 +5164,15 @@ function obtenerTipoClienteTexto(tipo) {
 
  
 
+ 
+
+ 
+
     : "Particular";
+
+ 
+
+ 
 
  
 
@@ -2591,7 +5180,15 @@ function obtenerTipoClienteTexto(tipo) {
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -2599,7 +5196,15 @@ function obtenerTipoClienteTexto(tipo) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -2607,7 +5212,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const inicial =
+
+ 
+
+ 
 
  
 
@@ -2615,7 +5228,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const nombreVehiculo =
+
+ 
+
+ 
 
  
 
@@ -2623,7 +5244,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       .filter(Boolean)
+
+ 
+
+ 
 
  
 
@@ -2631,7 +5260,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto("perfilAvatar", inicial);
+
+ 
+
+ 
 
  
 
@@ -2639,11 +5276,23 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto("perfilCorreoResumen", perfil.correo || "Correo no registrado");
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2651,7 +5300,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -2659,7 +5316,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       : "Cliente registrado"
+
+ 
+
+ 
 
  
 
@@ -2667,7 +5332,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2675,7 +5348,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -2683,7 +5364,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       : "No aplica"
+
+ 
+
+ 
 
  
 
@@ -2691,7 +5380,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2699,7 +5396,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -2707,7 +5412,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       : "No aplica"
+
+ 
+
+ 
 
  
 
@@ -2715,7 +5428,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2723,7 +5444,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     perfil.tieneMembresia && perfil.estadoMembresia === "activa"
+
+ 
+
+ 
 
  
 
@@ -2731,11 +5460,23 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       : "Público general"
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -2743,7 +5484,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto("perfilTelefono", perfil.telefono || "No registrado");
+
+ 
+
+ 
 
  
 
@@ -2751,7 +5500,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2759,11 +5516,23 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     obtenerTipoClienteTexto(perfil.tipoCliente)
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -2771,7 +5540,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2779,7 +5556,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     `Placas: ${perfil.placas || "Sin registrar"}`
+
+ 
+
+ 
 
  
 
@@ -2787,7 +5572,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -2795,11 +5588,23 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     `Color: ${perfil.color || "Sin registrar"}`
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -2807,7 +5612,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     "perfilVehiculoSerie",
+
+ 
+
+ 
 
  
 
@@ -2815,7 +5628,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -2823,7 +5644,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -2831,7 +5660,15 @@ function actualizarPerfilPantalla(perfil) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -2839,7 +5676,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const nombreVehiculo =
+
+ 
+
+ 
 
  
 
@@ -2847,7 +5692,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       perfil.marca,
+
+ 
+
+ 
 
  
 
@@ -2855,7 +5708,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     ]
+
+ 
+
+ 
 
  
 
@@ -2863,7 +5724,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       .join(" ");
+
+ 
+
+ 
 
  
 
@@ -2871,7 +5740,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     nombreVehiculo ||
+
+ 
+
+ 
 
  
 
@@ -2879,11 +5756,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   const vehicleBody =
 
  
 
+ 
+
+ 
+
     document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -2891,7 +5780,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -2899,7 +5796,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     const titulo =
+
+ 
+
+ 
 
  
 
@@ -2907,7 +5812,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     const textos =
+
+ 
+
+ 
 
  
 
@@ -2915,7 +5828,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         "span"
+
+ 
+
+ 
 
  
 
@@ -2923,7 +5844,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     if (titulo) {
+
+ 
+
+ 
 
  
 
@@ -2931,11 +5860,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         tituloVehiculo;
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -2943,7 +5884,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       textos[0].textContent =
+
+ 
+
+ 
 
  
 
@@ -2951,7 +5900,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.placas ||
+
+ 
+
+ 
 
  
 
@@ -2959,11 +5916,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         }`;
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -2971,7 +5940,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       textos[1].textContent =
+
+ 
+
+ 
 
  
 
@@ -2979,7 +5956,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.color ||
+
+ 
+
+ 
 
  
 
@@ -2987,7 +5972,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         }`;
+
+ 
+
+ 
 
  
 
@@ -2995,7 +5988,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -3003,7 +6004,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -3011,7 +6020,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -3019,11 +6036,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     const titulo =
 
  
 
+ 
+
+ 
+
       vehicleFullCard.querySelector(
+
+ 
+
+ 
 
  
 
@@ -3031,7 +6060,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       );
+
+ 
+
+ 
 
  
 
@@ -3039,7 +6076,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       vehicleFullCard.querySelectorAll(
+
+ 
+
+ 
 
  
 
@@ -3047,7 +6092,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       );
+
+ 
+
+ 
 
  
 
@@ -3055,7 +6108,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       vehicleFullCard.querySelector(
+
+ 
+
+ 
 
  
 
@@ -3063,7 +6124,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       );
+
+ 
+
+ 
 
  
 
@@ -3071,7 +6140,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       titulo.textContent =
+
+ 
+
+ 
 
  
 
@@ -3079,7 +6156,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -3087,7 +6172,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       parrafos[0].textContent =
+
+ 
+
+ 
 
  
 
@@ -3095,7 +6188,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.placas ||
+
+ 
+
+ 
 
  
 
@@ -3103,11 +6204,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         }`;
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -3115,7 +6228,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       parrafos[1].textContent =
+
+ 
+
+ 
 
  
 
@@ -3123,7 +6244,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           perfil.color ||
+
+ 
+
+ 
 
  
 
@@ -3131,11 +6260,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
         }`;
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -3143,7 +6284,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
       etiqueta.textContent =
+
+ 
+
+ 
 
  
 
@@ -3151,7 +6300,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
           ? `Serie: ${perfil.serie}`
+
+ 
+
+ 
 
  
 
@@ -3159,7 +6316,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -3167,11 +6332,23 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -3179,7 +6356,15 @@ function actualizarVehiculoPantalla(perfil) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -3187,11 +6372,23 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
   puedeUsarlas
 
  
 
+ 
+
+ 
+
 ) {
+
+ 
+
+ 
 
  
 
@@ -3199,7 +6396,15 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
     document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -3207,7 +6412,15 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -3215,7 +6428,15 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
   seccionAlertas.style.display =
+
+ 
+
+ 
 
  
 
@@ -3223,7 +6444,15 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
       ? ""
+
+ 
+
+ 
 
  
 
@@ -3231,11 +6460,23 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -3243,7 +6484,15 @@ function configurarAlertas(
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -3251,7 +6500,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   seccion,
+
+ 
+
+ 
 
  
 
@@ -3259,7 +6516,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
 ) {
+
+ 
+
+ 
 
  
 
@@ -3267,7 +6532,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   if (seccion === "historial") {
+
+ 
+
+ 
 
  
 
@@ -3275,7 +6548,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -3283,7 +6564,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     cargarVehiculos();
+
+ 
+
+ 
 
  
 
@@ -3291,7 +6580,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   document
+
+ 
+
+ 
 
  
 
@@ -3299,7 +6596,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     .forEach(section => {
+
+ 
+
+ 
 
  
 
@@ -3307,7 +6612,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     });
+
+ 
+
+ 
 
  
 
@@ -3315,7 +6628,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -3323,7 +6644,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -3331,7 +6660,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     seccionDestino.classList.add("active");
+
+ 
+
+ 
 
  
 
@@ -3339,7 +6676,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   document
+
+ 
+
+ 
 
  
 
@@ -3347,11 +6692,23 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     .forEach(item => {
 
  
 
+ 
+
+ 
+
       item.classList.remove("active");
+
+ 
+
+ 
 
  
 
@@ -3359,7 +6716,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
         item.dataset.section === seccion
+
+ 
+
+ 
 
  
 
@@ -3367,7 +6732,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
         item.classList.add("active");
+
+ 
+
+ 
 
  
 
@@ -3375,7 +6748,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     });
+
+ 
+
+ 
 
  
 
@@ -3383,7 +6764,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     .querySelectorAll(
+
+ 
+
+ 
 
  
 
@@ -3391,7 +6780,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     )
+
+ 
+
+ 
 
  
 
@@ -3399,11 +6796,23 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
       item.classList.remove("active");
 
  
 
+ 
+
+ 
+
     });
+
+ 
+
+ 
 
  
 
@@ -3411,7 +6820,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     boton &&
+
+ 
+
+ 
 
  
 
@@ -3419,7 +6836,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   ) {
+
+ 
+
+ 
 
  
 
@@ -3427,7 +6852,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   } else {
+
+ 
+
+ 
 
  
 
@@ -3435,7 +6868,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
       Array.from(
+
+ 
+
+ 
 
  
 
@@ -3443,7 +6884,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
           ".mobileBottomNav button"
+
+ 
+
+ 
 
  
 
@@ -3451,7 +6900,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
       ).find(item =>
+
+ 
+
+ 
 
  
 
@@ -3459,7 +6916,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
           .getAttribute("onclick")
+
+ 
+
+ 
 
  
 
@@ -3467,7 +6932,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
       );
+
+ 
+
+ 
 
  
 
@@ -3475,11 +6948,23 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
   document
+
+ 
+
+ 
 
  
 
@@ -3487,7 +6972,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
       ".topNavigation button"
+
+ 
+
+ 
 
  
 
@@ -3495,7 +6988,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     .forEach(item => {
+
+ 
+
+ 
 
  
 
@@ -3503,7 +7004,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     });
+
+ 
+
+ 
 
  
 
@@ -3511,7 +7020,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     Array.from(
+
+ 
+
+ 
 
  
 
@@ -3519,7 +7036,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
         ".topNavigation button"
+
+ 
+
+ 
 
  
 
@@ -3527,7 +7052,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     ).find(item =>
+
+ 
+
+ 
 
  
 
@@ -3535,7 +7068,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
         .getAttribute("onclick")
+
+ 
+
+ 
 
  
 
@@ -3543,7 +7084,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -3551,7 +7100,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   cerrarMenuMovil();
+
+ 
+
+ 
 
  
 
@@ -3559,7 +7116,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
     top: 0,
+
+ 
+
+ 
 
  
 
@@ -3567,7 +7132,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
   });
+
+ 
+
+ 
 
  
 
@@ -3575,7 +7148,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -3583,7 +7164,15 @@ function cambiarSeccion(
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -3591,11 +7180,23 @@ function abrirMenuMovil() {
 
  
 
+ 
+
+ 
+
   document
 
  
 
+ 
+
+ 
+
     .getElementById("sidebar")
+
+ 
+
+ 
 
  
 
@@ -3603,11 +7204,23 @@ function abrirMenuMovil() {
 
  
 
+ 
+
+ 
+
   document
 
  
 
+ 
+
+ 
+
     .getElementById("menuOverlay")
+
+ 
+
+ 
 
  
 
@@ -3615,7 +7228,15 @@ function abrirMenuMovil() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -3623,7 +7244,15 @@ function cerrarMenuMovil() {
 
  
 
+ 
+
+ 
+
   document
+
+ 
+
+ 
 
  
 
@@ -3631,7 +7260,15 @@ function cerrarMenuMovil() {
 
  
 
+ 
+
+ 
+
     ?.classList.remove("mobileOpen");
+
+ 
+
+ 
 
  
 
@@ -3639,7 +7276,15 @@ function cerrarMenuMovil() {
 
  
 
+ 
+
+ 
+
     .getElementById("menuOverlay")
+
+ 
+
+ 
 
  
 
@@ -3647,7 +7292,15 @@ function cerrarMenuMovil() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -3655,7 +7308,15 @@ function cerrarMenuMovil() {
 
  
 
+ 
+
+ 
+
    COTIZACIÓN DE GRÚA
+
+ 
+
+ 
 
  
 
@@ -3663,283 +7324,567 @@ function cerrarMenuMovil() {
 
  
 
+ 
+
+ 
+
 function prepararUbicacionActualGrua() {
 
+ 
+
   const form = document.getElementById("gruaCotizacionForm");
+
+ 
 
   if (!form) return;
 
  
 
+ 
+
+ 
+
   let box = document.getElementById("gruaUbicacionActualBox");
+
+ 
 
   if (!box) {
 
+ 
+
     box = document.createElement("div");
+
+ 
 
     box.id = "gruaUbicacionActualBox";
 
+ 
+
     box.style.cssText = "margin:0 0 14px;padding:12px 14px;border:1px solid rgba(59,130,246,.35);border-radius:12px;background:rgba(15,23,42,.55);";
+
+ 
 
     box.innerHTML = `
 
+ 
+
       <div style="font-weight:800;margin-bottom:6px;">📍 Ubicación actual</div>
+
+ 
 
       <div id="gruaUbicacionActualTexto" style="font-size:13px;opacity:.85;margin-bottom:8px;">Obteniendo ubicación...</div>
 
+ 
+
       <button id="gruaActualizarUbicacionBtn" type="button" style="border:0;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer;">Actualizar ubicación</button>
+
+ 
 
     `;
 
  
 
+ 
+
+ 
+
     const destino = document.getElementById("gruaDestino");
+
+ 
 
     const destinoContenedor = destino?.closest(".formGroup, .gruaFormGroup, .field, label") || destino?.parentElement;
 
+ 
+
     if (destinoContenedor?.parentNode) {
+
+ 
 
       destinoContenedor.parentNode.insertBefore(box, destinoContenedor);
 
+ 
+
     } else {
+
+ 
 
       form.prepend(box);
 
+ 
+
     }
+
+ 
+
+ 
 
  
 
     document.getElementById("gruaActualizarUbicacionBtn")?.addEventListener("click", () => {
 
+ 
+
       actualizarUbicacionActualGrua(true);
+
+ 
 
     });
 
+ 
+
   }
+
+ 
+
+ 
 
  
 
   const destino = document.getElementById("gruaDestino");
 
+ 
+
   if (destino) {
+
     destino.placeholder = "Escribe nombre del lugar o dirección";
+
     destino.setAttribute("autocomplete", "off");
+
     configurarAutocompleteDestinoGrua();
+
   }
+
+ 
 
 }
 
+ 
+
 function configurarAutocompleteDestinoGrua() {
+
   const input = document.getElementById("gruaDestino");
+
   const lista = document.getElementById("gruaDestinoSugerencias");
+
   const botonGps = document.getElementById("gruaDestinoGpsBtn");
+
   if (!input || !lista) return;
+
   if (input.dataset.autocompleteGpsListo === "1") return;
+
+ 
 
   input.dataset.autocompleteGpsListo = "1";
 
+ 
+
   input.addEventListener("input", () => {
+
     destinoGruaSeleccionado = { direccion: "", latitud: null, longitud: null };
+
     clearTimeout(temporizadorAutocompleteDestinoGrua);
 
+ 
+
     const texto = input.value.trim();
+
     if (texto.length < 3) {
+
       lista.innerHTML = "";
+
       lista.hidden = true;
+
       return;
+
     }
+
+ 
 
     temporizadorAutocompleteDestinoGrua = setTimeout(() => {
+
       buscarSugerenciasDestinoGrua(texto);
+
     }, 350);
+
   });
+
+ 
 
   input.addEventListener("focus", () => {
+
     if (lista.children.length) lista.hidden = false;
+
   });
+
+ 
 
   document.addEventListener("click", event => {
+
     if (!event.target.closest("#gruaDestinoAutocomplete")) lista.hidden = true;
+
   });
 
+ 
+
   botonGps?.addEventListener("click", usarGpsComoDestinoGrua);
+
 }
 
+ 
+
 async function buscarSugerenciasDestinoGrua(texto) {
+
   const lista = document.getElementById("gruaDestinoSugerencias");
+
   if (!lista) return;
 
+ 
+
   if (controladorAutocompleteDestinoGrua) controladorAutocompleteDestinoGrua.abort();
+
   controladorAutocompleteDestinoGrua = new AbortController();
 
+ 
+
   try {
+
     let vista = "";
+
     const matchOrigen = String(ubicacionGruaActual || "").match(/[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i);
 
+ 
+
     if (matchOrigen) {
+
       const lat = Number(matchOrigen[1]);
+
       const lon = Number(matchOrigen[2]);
+
       if (Number.isFinite(lat) && Number.isFinite(lon)) {
+
         vista = `&viewbox=${lon - 0.7},${lat + 0.7},${lon + 0.7},${lat - 0.7}&bounded=0`;
+
       }
+
     }
 
+ 
+
     const endpoint =
+
       `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&countrycodes=mx&q=${encodeURIComponent(texto)}` +
+
       vista;
 
+ 
+
     const respuesta = await fetch(endpoint, {
+
       signal: controladorAutocompleteDestinoGrua.signal,
+
       headers: { "Accept": "application/json" }
+
     });
+
+ 
 
     if (!respuesta.ok) throw new Error("No fue posible consultar direcciones.");
 
+ 
+
     const resultados = await respuesta.json();
+
     lista.innerHTML = "";
+
+ 
 
     resultados.forEach(resultado => {
+
       const direccion = String(resultado.display_name || "").trim();
+
       const latitud = Number(resultado.lat);
+
       const longitud = Number(resultado.lon);
+
       if (!direccion || !Number.isFinite(latitud) || !Number.isFinite(longitud)) return;
 
+ 
+
       const opcion = document.createElement("button");
+
       opcion.type = "button";
+
       opcion.className = "gruaDestinoSugerencia";
+
       opcion.textContent = direccion;
+
       opcion.addEventListener("click", () => seleccionarDestinoGrua(direccion, latitud, longitud));
+
       lista.appendChild(opcion);
+
     });
+
+ 
 
     lista.hidden = lista.children.length === 0;
+
   } catch (error) {
+
     if (error?.name === "AbortError") return;
+
     console.warn("No fue posible autocompletar el destino de grúa:", error);
+
     lista.innerHTML = "";
+
     lista.hidden = true;
+
   }
+
 }
+
+ 
 
 function seleccionarDestinoGrua(direccion, latitud, longitud) {
+
   const input = document.getElementById("gruaDestino");
+
   const lista = document.getElementById("gruaDestinoSugerencias");
 
+ 
+
   destinoGruaSeleccionado = {
+
     direccion: String(direccion || "").trim(),
+
     latitud: Number(latitud),
+
     longitud: Number(longitud)
+
   };
 
+ 
+
   if (input) input.value = destinoGruaSeleccionado.direccion;
+
   if (lista) {
+
     lista.innerHTML = "";
+
     lista.hidden = true;
+
   }
+
 }
+
+ 
 
 async function usarGpsComoDestinoGrua() {
+
   const boton = document.getElementById("gruaDestinoGpsBtn");
+
   const errorBox = document.getElementById("gruaFormError");
+
   if (boton) boton.disabled = true;
+
   if (errorBox) errorBox.textContent = "";
 
+ 
+
   try {
+
     if (!navigator.geolocation) throw new Error("GPS no disponible.");
 
+ 
+
     const posicion = await new Promise((resolve, reject) => {
+
       navigator.geolocation.getCurrentPosition(resolve, reject, {
+
         enableHighAccuracy: true,
+
         timeout: 10000,
+
         maximumAge: 15000
+
       });
+
     });
 
+ 
+
     const latitud = posicion.coords.latitude;
+
     const longitud = posicion.coords.longitude;
+
     let direccion = `${latitud.toFixed(6)}, ${longitud.toFixed(6)}`;
 
+ 
+
     try {
+
       const endpoint =
+
         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitud)}&lon=${encodeURIComponent(longitud)}`;
+
       const respuesta = await fetch(endpoint, { headers: { "Accept": "application/json" } });
+
       if (respuesta.ok) {
+
         const datos = await respuesta.json();
+
         if (datos?.display_name) direccion = datos.display_name;
+
       }
+
     } catch (_) {}
 
+ 
+
     seleccionarDestinoGrua(direccion, latitud, longitud);
+
   } catch (error) {
+
     if (errorBox) errorBox.textContent = "No fue posible usar el GPS como destino. Revisa el permiso de ubicación.";
+
   } finally {
+
     if (boton) boton.disabled = false;
+
   }
+
 }
+
+ 
+
+ 
 
  
 
 async function actualizarUbicacionActualGrua(mostrarError = false) {
 
+ 
+
   if (ubicacionGruaObteniendo) return ubicacionGruaActual;
+
+ 
+
+ 
 
  
 
   ubicacionGruaObteniendo = true;
 
+ 
+
   const texto = document.getElementById("gruaUbicacionActualTexto");
+
+ 
 
   const boton = document.getElementById("gruaActualizarUbicacionBtn");
 
+ 
+
   if (texto) texto.textContent = "Obteniendo ubicación actual...";
+
+ 
 
   if (boton) boton.disabled = true;
 
  
 
+ 
+
+ 
+
   try {
 
+ 
+
     const ubicacion = await obtenerUbicacion();
+
+ 
 
     const esMapa = /^https?:\/\/maps\.google\.com\/\?q=-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?/i.test(String(ubicacion || ""));
 
  
 
+ 
+
+ 
+
     if (!esMapa) {
+
+ 
 
       ubicacionGruaActual = "";
 
+ 
+
       if (texto) texto.textContent = "No fue posible obtener tu ubicación. Activa la ubicación del navegador.";
+
+ 
 
       if (mostrarError) {
 
+ 
+
         const errorBox = document.getElementById("gruaFormError");
+
+ 
 
         if (errorBox) errorBox.textContent = "Para cotizar una grúa necesitamos tu ubicación actual.";
 
+ 
+
       }
 
+ 
+
       return "";
+
+ 
 
     }
 
  
 
+ 
+
+ 
+
     ubicacionGruaActual = ubicacion;
+
+ 
 
     if (texto) texto.textContent = "Ubicación actual lista ✓";
 
+ 
+
     return ubicacionGruaActual;
+
+ 
 
   } finally {
 
+ 
+
     ubicacionGruaObteniendo = false;
+
+ 
 
     if (boton) boton.disabled = false;
 
+ 
+
   }
 
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -3947,7 +7892,15 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   if (!usuarioActual) {
+
+ 
+
+ 
 
  
 
@@ -3955,11 +7908,23 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -3967,7 +7932,15 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   const form = document.getElementById("gruaCotizacionForm");
+
+ 
+
+ 
 
  
 
@@ -3975,7 +7948,15 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   const error = document.getElementById("gruaFormError");
+
+ 
+
+ 
 
  
 
@@ -3983,20 +7964,41 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   form.reset();
 
+ 
+
   destinoGruaSeleccionado = { direccion: "", latitud: null, longitud: null };
+
   const listaDestinoGrua = document.getElementById("gruaDestinoSugerencias");
+
   if (listaDestinoGrua) {
+
     listaDestinoGrua.innerHTML = "";
+
     listaDestinoGrua.hidden = true;
+
   }
+
+ 
 
   ubicacionGruaActual = "";
 
+ 
+
   prepararUbicacionActualGrua();
 
+ 
+
   actualizarUbicacionActualGrua(false);
+
+ 
+
+ 
 
  
 
@@ -4004,7 +8006,15 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   vista.hidden = true;
+
+ 
+
+ 
 
  
 
@@ -4012,7 +8022,15 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   actualizarFormularioGrua();
+
+ 
+
+ 
 
  
 
@@ -4020,11 +8038,23 @@ function abrirCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   document.body.style.overflow = "hidden";
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4032,7 +8062,15 @@ function cerrarCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   document.getElementById("gruaCotizacionOverlay")?.classList.remove("active");
+
+ 
+
+ 
 
  
 
@@ -4040,7 +8078,15 @@ function cerrarCotizacionGrua() {
 
  
 
+ 
+
+ 
+
   if (cancelarEscuchaCotizacionesGrua) {
+
+ 
+
+ 
 
  
 
@@ -4048,7 +8094,15 @@ function cerrarCotizacionGrua() {
 
  
 
+ 
+
+ 
+
     cancelarEscuchaCotizacionesGrua = null;
+
+ 
+
+ 
 
  
 
@@ -4056,7 +8110,15 @@ function cerrarCotizacionGrua() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4064,7 +8126,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   const condicion = document.getElementById("gruaCondicion")?.value || "";
+
+ 
+
+ 
 
  
 
@@ -4072,7 +8142,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   const estadoCarga = document.getElementById("gruaEstadoCarga")?.value || "";
+
+ 
+
+ 
 
  
 
@@ -4080,7 +8158,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   const liberacion = document.getElementById("gruaLiberacion");
+
+ 
+
+ 
 
  
 
@@ -4088,7 +8174,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   if (liberacion) liberacion.required = condicion === "siniestro";
+
+ 
+
+ 
 
  
 
@@ -4096,7 +8190,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   const estadoCargaSelect = document.getElementById("gruaEstadoCarga");
+
+ 
+
+ 
 
  
 
@@ -4104,7 +8206,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   if (estadoCargaSelect) estadoCargaSelect.required = esCarga;
+
+ 
+
+ 
 
  
 
@@ -4112,7 +8222,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   const tipoCargaField = document.getElementById("gruaTipoCargaField");
+
+ 
+
+ 
 
  
 
@@ -4120,7 +8238,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   const tipoCarga = document.getElementById("gruaTipoCarga");
+
+ 
+
+ 
 
  
 
@@ -4128,7 +8254,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   if (tipoCargaField) tipoCargaField.hidden = !conCarga;
+
+ 
+
+ 
 
  
 
@@ -4136,7 +8270,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
   if (tipoCarga) tipoCarga.required = conCarga;
+
+ 
+
+ 
 
  
 
@@ -4144,7 +8286,15 @@ function actualizarFormularioGrua() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4152,7 +8302,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   event?.preventDefault();
+
+ 
+
+ 
 
  
 
@@ -4160,7 +8318,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   const errorBox = document.getElementById("gruaFormError");
+
+ 
+
+ 
 
  
 
@@ -4168,7 +8334,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   const categoria = document.getElementById("gruaCategoria")?.value || "";
+
+ 
+
+ 
 
  
 
@@ -4176,7 +8350,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   const liberacion = document.getElementById("gruaLiberacion")?.value || "";
+
+ 
+
+ 
 
  
 
@@ -4184,7 +8366,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   const estadoCarga = document.getElementById("gruaEstadoCarga")?.value || "";
+
+ 
+
+ 
 
  
 
@@ -4192,7 +8382,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   const pesoCarga = document.getElementById("gruaPesoCarga")?.value.trim() || "";
+
+ 
+
+ 
 
  
 
@@ -4200,7 +8398,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   const comentarios = document.getElementById("gruaComentarios")?.value.trim() || "";
+
+ 
+
+ 
 
  
 
@@ -4208,7 +8414,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     if (errorBox) errorBox.textContent = "Completa los datos obligatorios.";
+
+ 
+
+ 
 
  
 
@@ -4216,7 +8430,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -4224,7 +8446,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     if (errorBox) errorBox.textContent = "Indica si la unidad ya fue liberada.";
+
+ 
+
+ 
 
  
 
@@ -4232,7 +8462,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -4240,7 +8478,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     if (errorBox) errorBox.textContent = "Indica si la unidad de carga está vacía o con carga.";
+
+ 
+
+ 
 
  
 
@@ -4248,7 +8494,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -4256,39 +8510,79 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     if (errorBox) errorBox.textContent = "Indica qué carga lleva y su peso aproximado.";
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
   const tipoBloqueoGrua = "grua";
+
   if (solicitudesServicioEnProceso.has(tipoBloqueoGrua)) {
+
     mostrarBloqueoSolicitudDuplicada("Grúa");
+
     return;
+
   }
+
+ 
 
   solicitudesServicioEnProceso.add(tipoBloqueoGrua);
+
   try {
+
     if (await existeSolicitudActivaMismoProveedor("Grúa")) {
+
       solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
+
       mostrarBloqueoSolicitudDuplicada("Grúa");
+
       return;
+
     }
+
   } catch (error) {
+
     solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
+
     console.error("No fue posible validar solicitudes activas de grúa:", error);
+
     if (errorBox) errorBox.textContent = "No fue posible validar tu solicitud. Inténtalo nuevamente.";
+
     return;
+
   }
 
+ 
+
   if (boton) boton.disabled = true;
+
+ 
+
+ 
 
  
 
@@ -4296,19 +8590,39 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
     const ubicacion = ubicacionGruaActual || await actualizarUbicacionActualGrua(true);
 
+ 
+
     if (!ubicacion) {
+
+ 
 
       if (errorBox) errorBox.textContent = "Activa tu ubicación para solicitar la cotización de grúa.";
 
+ 
+
       return;
 
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -4316,19 +8630,39 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
       categoria, condicion, liberacion, esCarga, estadoCarga,
 
  
 
+ 
+
+ 
+
       tipoCarga, pesoCarga, destino, comentarios, ubicacion,
+
       destinoLatitud: Number.isFinite(destinoGruaSeleccionado.latitud) ? destinoGruaSeleccionado.latitud : null,
+
       destinoLongitud: Number.isFinite(destinoGruaSeleccionado.longitud) ? destinoGruaSeleccionado.longitud : null
+
+ 
+
+ 
 
  
 
     });
 
+ 
+
     solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
+
+ 
+
+ 
 
  
 
@@ -4336,7 +8670,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     solicitudCotizacionGruaActual = resultado.solicitudId;
+
+ 
+
+ 
 
  
 
@@ -4344,7 +8686,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     document.getElementById("gruaCotizacionesVista").hidden = false;
+
+ 
+
+ 
 
  
 
@@ -4352,7 +8702,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     escucharCotizacionesGrua(resultado.solicitudId);
+
+ 
+
+ 
 
  
 
@@ -4360,7 +8718,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -4368,16 +8734,33 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
     if (errorBox) errorBox.textContent = error?.message || "No fue posible solicitar cotizaciones.";
+
+ 
+
+ 
 
  
 
   } finally {
 
+ 
+
     solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
+
+ 
+
  
 
     if (boton) boton.disabled = false;
+
+ 
+
+ 
 
  
 
@@ -4385,7 +8768,15 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4393,7 +8784,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   const folio = generarFolioServicio();
+
+ 
+
+ 
 
  
 
@@ -4401,7 +8800,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   const match = ubicacionTexto.match(/[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i);
+
+ 
+
+ 
 
  
 
@@ -4409,7 +8816,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   const longitud = match ? Number(match[2]) : null;
+
+ 
+
+ 
 
  
 
@@ -4417,7 +8832,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     ? "Tarifa preferencial de miembro" : "Tarifa de público general";
+
+ 
+
+ 
 
  
 
@@ -4425,7 +8848,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     nombre: perfilActual.nombre || "", telefono: perfilActual.telefono || "",
+
+ 
+
+ 
 
  
 
@@ -4433,7 +8864,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     tieneMembresia: perfilActual.tieneMembresia === true,
+
+ 
+
+ 
 
  
 
@@ -4441,7 +8880,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -4449,7 +8896,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     marca: perfilActual.marca || "", subMarca: perfilActual.subMarca || "",
+
+ 
+
+ 
 
  
 
@@ -4457,31 +8912,65 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   };
 
  
 
+ 
+
+ 
+
   const destinoTieneGps =
+
     Number.isFinite(datosGrua.destinoLatitud) &&
+
     Number.isFinite(datosGrua.destinoLongitud);
 
+ 
+
   const destinoMapsUrl = destinoTieneGps
+
     ? `https://maps.google.com/?q=${datosGrua.destinoLatitud},${datosGrua.destinoLongitud}`
+
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(datosGrua.destino)}`;
+
+ 
 
   const destinoDatos = {
 
+ 
+
     direccion: datosGrua.destino,
+
+ 
 
     nombre: datosGrua.destino,
 
+ 
+
     latitud: destinoTieneGps ? datosGrua.destinoLatitud : null,
+
+ 
 
     longitud: destinoTieneGps ? datosGrua.destinoLongitud : null,
 
+ 
+
     enlaceGoogleMaps: destinoMapsUrl
 
+ 
+
   };
+
+ 
+
+ 
+
+ 
 
  
 
@@ -4491,7 +8980,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     categoria: datosGrua.categoria,
+
+ 
+
+ 
 
  
 
@@ -4499,7 +8996,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     liberacion: datosGrua.condicion === "siniestro" ? datosGrua.liberacion : "no_aplica",
+
+ 
+
+ 
 
  
 
@@ -4507,7 +9012,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     estadoCarga: datosGrua.esCarga === "si" ? datosGrua.estadoCarga : "no_aplica",
+
+ 
+
+ 
 
  
 
@@ -4515,11 +9028,23 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     pesoCargaAproximado: datosGrua.pesoCarga || "",
 
  
 
+ 
+
+ 
+
     destino: datosGrua.destino,
+
+ 
+
+ 
 
  
 
@@ -4527,7 +9052,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -4535,7 +9068,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   // Así evitamos un update adicional que las reglas normales de servicios no permiten.
+
+ 
+
+ 
 
  
 
@@ -4543,7 +9084,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   const solicitudRef = firestoreDoc(firestoreCollection(db, "solicitudes"));
+
+ 
+
+ 
 
  
 
@@ -4551,7 +9100,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     usuarioId: usuarioActual.uid, uid: usuarioActual.uid, folio,
+
+ 
+
+ 
 
  
 
@@ -4559,7 +9116,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     servicio: "Grúa", tipoServicio: "grua", estado: "pendiente_cotizacion",
+
+ 
+
+ 
 
  
 
@@ -4567,7 +9132,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     ubicacionDatos: { latitud, longitud, precision: null, enlaceGoogleMaps: ubicacionTexto },
+
+ 
+
+ 
 
  
 
@@ -4575,11 +9148,23 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     creadoEn: firestoreServerTimestamp(), fechaCreacion: new Date().toISOString()
 
  
 
+ 
+
+ 
+
   });
+
+ 
+
+ 
 
  
 
@@ -4587,7 +9172,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     usuarioId: usuarioActual.uid, uid: usuarioActual.uid, uidCliente: usuarioActual.uid,
+
+ 
+
+ 
 
  
 
@@ -4595,7 +9188,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     servicio: { nombre: "Grúa", tipo: "grua" }, tipoServicio: "grua",
+
+ 
+
+ 
 
  
 
@@ -4603,7 +9204,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     ubicacion: { latitud, longitud, precision: null, enlaceGoogleMaps: ubicacionTexto },
+
+ 
+
+ 
 
  
 
@@ -4611,7 +9220,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     destinoDatos,
+
+ 
+
+ 
 
  
 
@@ -4619,7 +9236,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
     cotizacionAutorizada: false, rechazadoPor: [], radioBusquedaKm: 70,
+
+ 
+
+ 
 
  
 
@@ -4627,7 +9252,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
   });
+
+ 
+
+ 
 
  
 
@@ -4635,7 +9268,15 @@ async function guardarSolicitudCotizacionGrua(datosGrua) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4643,7 +9284,15 @@ function escucharCotizacionesGrua(solicitudId) {
 
  
 
+ 
+
+ 
+
   if (cancelarEscuchaCotizacionesGrua) cancelarEscuchaCotizacionesGrua();
+
+ 
+
+ 
 
  
 
@@ -4651,19 +9300,53 @@ function escucharCotizacionesGrua(solicitudId) {
 
  
 
+ 
+
+ 
+
   cancelarEscuchaCotizacionesGrua = firestoreOnSnapshot(quotesRef, snapshot => {
 
  
 
-    const cotizaciones = snapshot.docs.map(docu => ({ id: docu.id, ...docu.data() }))
+ 
 
  
+
+    // Solo se muestran las primeras 3 cotizaciones recibidas.
+
+    // Si llega 1 o 2, el cliente puede elegir inmediatamente sin esperar a completar 3.
+
+    const obtenerTiempoCotizacion = cotizacion => {
+
+      const fecha = cotizacion?.creadoEn;
+
+      if (fecha && typeof fecha.toMillis === "function") return fecha.toMillis();
+
+      if (fecha && typeof fecha.toDate === "function") return fecha.toDate().getTime();
+
+      const alternativa = Date.parse(cotizacion?.fechaCreacion || cotizacion?.fechaCotizacion || "");
+
+      return Number.isFinite(alternativa) ? alternativa : Number.MAX_SAFE_INTEGER;
+
+    };
+
+ 
+
+    const cotizaciones = snapshot.docs
+
+      .map((docu, indice) => ({ id: docu.id, __ordenLlegada: indice, ...docu.data() }))
 
       .filter(c => c.estado !== "retirada")
 
- 
+      .sort((a, b) => {
 
-      .sort((a,b) => Number(a.precio || 0) - Number(b.precio || 0));
+        const diferencia = obtenerTiempoCotizacion(a) - obtenerTiempoCotizacion(b);
+
+        return diferencia || a.__ordenLlegada - b.__ordenLlegada;
+
+      })
+
+      .slice(0, 3);
 
  
 
@@ -4671,7 +9354,15 @@ function escucharCotizacionesGrua(solicitudId) {
 
  
 
+ 
+
+ 
+
   }, error => {
+
+ 
+
+ 
 
  
 
@@ -4679,7 +9370,15 @@ function escucharCotizacionesGrua(solicitudId) {
 
  
 
+ 
+
+ 
+
     document.getElementById("gruaCotizacionesLista").innerHTML = '<p class="gruaFormError">No fue posible cargar las cotizaciones.</p>';
+
+ 
+
+ 
 
  
 
@@ -4687,7 +9386,15 @@ function escucharCotizacionesGrua(solicitudId) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4695,7 +9402,15 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
   const lista = document.getElementById("gruaCotizacionesLista");
+
+ 
+
+ 
 
  
 
@@ -4703,7 +9418,15 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
   if (!lista) return;
+
+ 
+
+ 
 
  
 
@@ -4711,7 +9434,15 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
   if (!cotizaciones.length) { lista.innerHTML = ""; return; }
+
+ 
+
+ 
 
  
 
@@ -4719,7 +9450,15 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
     const precio = Number(c.precio || 0).toLocaleString("es-MX", {style:"currency",currency:"MXN"});
+
+ 
+
+ 
 
  
 
@@ -4727,11 +9466,25 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
     const eta = Number(c.tiempoEstimadoMinutos || 0);
+
+    const tipoGrua = c.categoriaGrua || c.tipoGrua || "Grúa";
+
+ 
+
+ 
 
  
 
     return `
+
+ 
+
+ 
 
  
 
@@ -4739,11 +9492,23 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
         <div class="gruaQuoteTop"><div><b>${escaparHtml(nombre)}</b></div><span class="gruaQuotePrice">${escaparHtml(precio)}</span></div>
 
  
 
-        <div class="gruaQuoteMeta"><span>★ ${escaparHtml(String(c.calificacion ?? "5.0"))}</span>${eta ? `<span>ETA: ${eta} min</span>` : ""}</div>
+ 
+
+ 
+
+        <div class="gruaQuoteMeta"><span>★ ${escaparHtml(String(c.calificacion ?? "5.0"))}</span>${eta ? `<span>ETA: ${eta} min</span>` : ""}<span>Tipo: ${escaparHtml(tipoGrua)}</span></div>
+
+ 
+
+ 
 
  
 
@@ -4751,7 +9516,15 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
         <button type="button" onclick="autorizarCotizacionGrua('${escaparAtributo(solicitudId)}','${escaparAtributo(c.id)}')">Autorizar esta cotización</button>
+
+ 
+
+ 
 
  
 
@@ -4759,11 +9532,23 @@ function renderizarCotizacionesGrua(solicitudId, cotizaciones) {
 
  
 
+ 
+
+ 
+
   }).join("");
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4771,7 +9556,15 @@ async function abrirCotizacionesGruaExistentes(solicitudId, folio = "") {
 
  
 
+ 
+
+ 
+
   solicitudCotizacionGruaActual = solicitudId;
+
+ 
+
+ 
 
  
 
@@ -4779,7 +9572,15 @@ async function abrirCotizacionesGruaExistentes(solicitudId, folio = "") {
 
  
 
+ 
+
+ 
+
   if (!overlay) return;
+
+ 
+
+ 
 
  
 
@@ -4787,7 +9588,15 @@ async function abrirCotizacionesGruaExistentes(solicitudId, folio = "") {
 
  
 
+ 
+
+ 
+
   document.getElementById("gruaCotizacionesVista").hidden = false;
+
+ 
+
+ 
 
  
 
@@ -4795,11 +9604,23 @@ async function abrirCotizacionesGruaExistentes(solicitudId, folio = "") {
 
  
 
+ 
+
+ 
+
   overlay.classList.add("active");
 
  
 
+ 
+
+ 
+
   document.body.style.overflow = "hidden";
+
+ 
+
+ 
 
  
 
@@ -4807,7 +9628,15 @@ async function abrirCotizacionesGruaExistentes(solicitudId, folio = "") {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -4815,7 +9644,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
   if (!firestoreRunTransaction || !usuarioActual) return;
+
+ 
+
+ 
 
  
 
@@ -4823,11 +9660,23 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
   let folioSeguimiento = "";
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -4835,7 +9684,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       const solicitudRef = firestoreDoc(db, "solicitudes", solicitudId);
+
+ 
+
+ 
 
  
 
@@ -4843,7 +9700,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       const solicitudSnap = await transaction.get(solicitudRef);
+
+ 
+
+ 
 
  
 
@@ -4851,7 +9716,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       if (!solicitudSnap.exists() || !cotizacionSnap.exists()) throw new Error("La cotización ya no está disponible.");
+
+ 
+
+ 
 
  
 
@@ -4859,7 +9732,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       const cotizacion = cotizacionSnap.data();
+
+ 
+
+ 
 
  
 
@@ -4867,7 +9748,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       if (solicitud.uidCliente !== usuarioActual.uid && solicitud.usuarioId !== usuarioActual.uid) throw new Error("No puedes autorizar esta solicitud.");
+
+ 
+
+ 
 
  
 
@@ -4875,7 +9764,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       const proveedorRef = firestoreDoc(db, "proveedores", proveedorUid);
+
+ 
+
+ 
 
  
 
@@ -4883,7 +9780,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       if (!proveedorSnap.exists()) throw new Error("El proveedor ya no está disponible.");
+
+ 
+
+ 
 
  
 
@@ -4891,7 +9796,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       if (proveedor.activo !== true || proveedor.autorizado !== true || proveedor.disponible !== true || proveedor.servicioActualId) throw new Error("El proveedor ya no está disponible. Elige otra cotización.");
+
+ 
+
+ 
 
  
 
@@ -4899,7 +9812,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         uidProveedor: proveedorUid,
+
+ 
+
+ 
 
  
 
@@ -4907,7 +9828,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         telefonoProveedor: cotizacion.telefonoProveedor || proveedor.telefono || proveedor.celular || "",
+
+ 
+
+ 
 
  
 
@@ -4915,7 +9844,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         tipoProveedor: "grua",
+
+ 
+
+ 
 
  
 
@@ -4923,7 +9860,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       };
+
+ 
+
+ 
 
  
 
@@ -4931,7 +9876,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         estado: "asignado", asignacion, cotizacionAutorizada: true,
+
+ 
+
+ 
 
  
 
@@ -4939,7 +9892,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         fechaAutorizacionCotizacion: firestoreServerTimestamp(), actualizadoEn: firestoreServerTimestamp()
+
+ 
+
+ 
 
  
 
@@ -4947,7 +9908,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       transaction.update(cotizacionRef, { estado: "autorizada", autorizada: true, fechaAutorizacion: firestoreServerTimestamp() });
+
+ 
+
+ 
 
  
 
@@ -4955,7 +9924,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
       // El propio proveedor se marca ocupado al detectar el servicio asignado.
+
+ 
+
+ 
 
  
 
@@ -4963,7 +9940,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         const servicioRef = firestoreDoc(db, "servicios", solicitud.servicioId);
+
+ 
+
+ 
 
  
 
@@ -4971,7 +9956,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
           estado: "asignado", asignacion, precioAutorizado: Number(cotizacion.precio || 0),
+
+ 
+
+ 
 
  
 
@@ -4979,11 +9972,23 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         });
 
  
 
+ 
+
+ 
+
       }
+
+ 
+
+ 
 
  
 
@@ -4991,11 +9996,23 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
     cerrarCotizacionGrua();
 
  
 
+ 
+
+ 
+
     await cargarHistorialServicios();
+
+ 
+
+ 
 
  
 
@@ -5003,7 +10020,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
     if (folioSeguimiento) {
+
+ 
+
+ 
 
  
 
@@ -5011,7 +10036,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
         window.location.href = `./servicio-seguimiento.html?folio=${encodeURIComponent(folioSeguimiento)}`;
+
+ 
+
+ 
 
  
 
@@ -5019,11 +10052,23 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
     }
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -5031,7 +10076,15 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
     window.alert(error?.message || "No fue posible autorizar la cotización.");
+
+ 
+
+ 
 
  
 
@@ -5039,65 +10092,131 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 // Bloqueo de solicitudes duplicadas por tipo de proveedor.
+
 // No impide solicitar un servicio diferente al que ya está activo.
+
 const solicitudesServicioEnProceso = new Set();
 
+ 
+
 function normalizarTipoProveedorCliente(servicio) {
+
   const tipo = String(servicio || "")
+
     .trim()
+
     .toLowerCase()
+
     .normalize("NFD")
+
     .replace(/[\u0300-\u036f]/g, "")
+
     .replace(/_/g, " " );
 
+ 
+
   const equivalencias = {
+
     ajustador: "ajustador",
+
     abogado: "abogado",
+
     "auxilio vial": "auxilio_vial",
+
     grua: "grua"
+
   };
 
+ 
+
   return equivalencias[tipo] || tipo.replace(/\s+/g, "_");
+
 }
+
+ 
 
 async function existeSolicitudActivaMismoProveedor(servicio) {
+
   if (!usuarioActual || !db) return false;
 
+ 
+
   const tipoProveedor = normalizarTipoProveedorCliente(servicio);
+
   const consulta = firestoreQuery(
+
     firestoreCollection(db, "solicitudes"),
+
     firestoreWhere("uidCliente", "==", usuarioActual.uid)
+
   );
+
   const resultado = await firestoreGetDocs(consulta);
 
+ 
+
   const estadosCerrados = new Set([
+
     "finalizado", "finalizada", "cancelado", "cancelada"
+
   ]);
 
+ 
+
   return resultado.docs.some(documento => {
+
     const datos = documento.data() || {};
+
     const estado = String(datos.estado || "").trim().toLowerCase();
+
     const tipo = normalizarTipoProveedorCliente(
+
       datos.tipoServicio || datos.servicio?.tipo || datos.servicio?.nombre || ""
+
     );
+
     return tipo === tipoProveedor && !estadosCerrados.has(estado);
+
   });
+
 }
+
+ 
 
 function mostrarBloqueoSolicitudDuplicada(servicio) {
+
   mostrarModal(
+
     "⚠",
+
     "Servicio ya solicitado",
+
     `Ya tienes un servicio de ${servicio} activo. Debes finalizarlo o cancelarlo antes de solicitar otro del mismo tipo.`
+
   );
+
 }
 
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -5105,7 +10224,15 @@ function mostrarBloqueoSolicitudDuplicada(servicio) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -5113,7 +10240,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
   if (!usuarioActual) {
+
+ 
+
+ 
 
  
 
@@ -5121,7 +10256,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
       "⚠",
+
+ 
+
+ 
 
  
 
@@ -5129,7 +10272,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
       "Inicia sesión nuevamente para solicitar el servicio."
+
+ 
+
+ 
 
  
 
@@ -5137,32 +10288,65 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     return;
+
+ 
+
+ 
 
  
 
   }
 
+ 
+
   const tipoBloqueo = normalizarTipoProveedorCliente(servicio);
+
   if (solicitudesServicioEnProceso.has(tipoBloqueo)) {
+
     mostrarBloqueoSolicitudDuplicada(servicio);
+
     return;
+
   }
+
+ 
 
   solicitudesServicioEnProceso.add(tipoBloqueo);
 
+ 
+
   try {
+
     if (await existeSolicitudActivaMismoProveedor(servicio)) {
+
       solicitudesServicioEnProceso.delete(tipoBloqueo);
+
       mostrarBloqueoSolicitudDuplicada(servicio);
+
       return;
+
     }
+
   } catch (error) {
+
     solicitudesServicioEnProceso.delete(tipoBloqueo);
+
     console.error("No fue posible validar solicitudes activas:", error);
+
     mostrarModal("⚠", "No fue posible validar tu solicitud", "Inténtalo nuevamente.");
+
     return;
+
   }
+
+ 
+
+ 
 
  
 
@@ -5170,7 +10354,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     perfilActual.tieneMembresia &&
+
+ 
+
+ 
 
  
 
@@ -5178,7 +10370,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
       ? "Tarifa preferencial de miembro"
+
+ 
+
+ 
 
  
 
@@ -5186,7 +10386,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
   const costoCliente = obtenerCostoServicioCliente(servicio);
+
+ 
+
+ 
 
  
 
@@ -5194,7 +10402,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
   const folio = await guardarSolicitudServicio(
+
+ 
+
+ 
 
  
 
@@ -5202,7 +10418,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     tipoTarifa,
+
+ 
+
+ 
 
  
 
@@ -5210,7 +10434,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     detalleServicio,
+
+ 
+
+ 
 
  
 
@@ -5218,9 +10450,19 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
   );
 
+ 
+
   solicitudesServicioEnProceso.delete(tipoBloqueo);
+
+ 
+
+ 
 
  
 
@@ -5228,7 +10470,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     servicio,
+
+ 
+
+ 
 
  
 
@@ -5236,7 +10486,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     ubicacion,
+
+ 
+
+ 
 
  
 
@@ -5244,7 +10502,15 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
     costoCliente
+
+ 
+
+ 
 
  
 
@@ -5252,70 +10518,141 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+ 
+
+ 
+
   const url =
+
     `https://wa.me/${TELEFONO_CABINA}` +
+
     `?text=${encodeURIComponent(mensaje)}`;
 
+ 
+
   const esIOS =
+
     /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
+ 
+
   if (esIOS) {
+
     /*
+
      * iPhone/iPad:
+
      * El servicio ya quedó guardado en Firebase antes de llegar aquí.
+
      * Abrimos la app de WhatsApp con su esquema nativo para NO mandar
+
      * al cliente a WhatsApp Web y conservar AS CLICK en segundo plano.
+
      * Cuando el cliente regresa de WhatsApp, AS CLICK abre seguimiento.
+
      */
+
     const urlWhatsAppIOS =
+
       `whatsapp://send?phone=${TELEFONO_CABINA}` +
+
       `&text=${encodeURIComponent(mensaje)}`;
 
+ 
+
     if (folio) {
+
       let salioAWhatsApp = false;
+
       let redireccionRealizada = false;
 
+ 
+
       const abrirSeguimiento = () => {
+
         if (redireccionRealizada) return;
+
         redireccionRealizada = true;
+
         document.removeEventListener("visibilitychange", detectarRegresoWhatsApp);
+
         window.location.href =
+
           `./servicio-seguimiento.html?folio=${encodeURIComponent(folio)}`;
+
       };
+
+ 
 
       const detectarRegresoWhatsApp = () => {
+
         if (document.hidden) {
+
           salioAWhatsApp = true;
+
           return;
+
         }
 
+ 
+
         if (salioAWhatsApp) {
+
           abrirSeguimiento();
+
         }
+
       };
+
+ 
 
       document.addEventListener("visibilitychange", detectarRegresoWhatsApp);
 
+ 
+
       // Respaldo: si iOS no dispara visibilitychange al regresar,
+
       // el temporizador continúa cuando Safari/PWA vuelve al frente.
+
       setTimeout(abrirSeguimiento, 2500);
+
     }
 
+ 
+
     window.location.href = urlWhatsAppIOS;
+
     return;
-  }
 
-  window.open(url, "_blank", "noopener,noreferrer");
-
-  if (folio) {
-    window.location.href =
-      `./servicio-seguimiento.html?folio=${encodeURIComponent(folio)}`;
   }
 
  
 
+  window.open(url, "_blank", "noopener,noreferrer");
+
+ 
+
+  if (folio) {
+
+    window.location.href =
+
+      `./servicio-seguimiento.html?folio=${encodeURIComponent(folio)}`;
+
+  }
+
+ 
+
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -5323,7 +10660,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
   crearInterfazAuxilioVial();
+
+ 
+
+ 
 
  
 
@@ -5331,7 +10676,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
   if (!overlay) return;
+
+ 
+
+ 
 
  
 
@@ -5339,7 +10692,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
     input.checked = false;
+
+ 
+
+ 
 
  
 
@@ -5347,7 +10708,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const aviso = document.getElementById("avisoGasolina");
+
+ 
+
+ 
 
  
 
@@ -5355,7 +10724,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const confirmar = document.getElementById("confirmarAuxilioVial");
+
+ 
+
+ 
 
  
 
@@ -5363,7 +10740,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
   if (aceptar) aceptar.checked = false;
+
+ 
+
+ 
 
  
 
@@ -5371,7 +10756,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
   overlay.classList.add("active");
+
+ 
+
+ 
 
  
 
@@ -5379,7 +10772,15 @@ function abrirAuxilioVial() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -5387,7 +10788,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const seleccionado = document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -5395,7 +10804,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -5403,7 +10820,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const aceptar = document.getElementById("aceptarCostoGasolina");
+
+ 
+
+ 
 
  
 
@@ -5411,7 +10836,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const esGasolina = seleccionado?.value === "Surtir gasolina";
+
+ 
+
+ 
 
  
 
@@ -5419,7 +10852,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
   if (aceptar && !esGasolina) aceptar.checked = false;
+
+ 
+
+ 
 
  
 
@@ -5427,7 +10868,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
     confirmar.disabled = !seleccionado || (esGasolina && !aceptar?.checked);
+
+ 
+
+ 
 
  
 
@@ -5435,7 +10884,15 @@ function seleccionarTipoAuxilioVial() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -5443,7 +10900,15 @@ async function confirmarAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const seleccionado = document.querySelector(
+
+ 
+
+ 
 
  
 
@@ -5451,7 +10916,15 @@ async function confirmarAuxilioVial() {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -5459,7 +10932,15 @@ async function confirmarAuxilioVial() {
 
  
 
+ 
+
+ 
+
   if (
+
+ 
+
+ 
 
  
 
@@ -5467,7 +10948,15 @@ async function confirmarAuxilioVial() {
 
  
 
+ 
+
+ 
+
     !document.getElementById("aceptarCostoGasolina")?.checked
+
+ 
+
+ 
 
  
 
@@ -5475,11 +10964,23 @@ async function confirmarAuxilioVial() {
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -5487,11 +10988,23 @@ async function confirmarAuxilioVial() {
 
  
 
+ 
+
+ 
+
   await solicitarServicio("Auxilio vial", seleccionado.value);
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -5499,7 +11012,15 @@ function cerrarAuxilioVial(event = null) {
 
  
 
+ 
+
+ 
+
   if (event && event.target.id !== "auxilioVialOverlay") return;
+
+ 
+
+ 
 
  
 
@@ -5507,7 +11028,15 @@ function cerrarAuxilioVial(event = null) {
 
  
 
+ 
+
+ 
+
     .getElementById("auxilioVialOverlay")
+
+ 
+
+ 
 
  
 
@@ -5515,11 +11044,23 @@ function cerrarAuxilioVial(event = null) {
 
  
 
+ 
+
+ 
+
   document.body.style.overflow = "";
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -5527,7 +11068,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
   if (document.getElementById("auxilioVialOverlay")) return;
+
+ 
+
+ 
 
  
 
@@ -5535,7 +11084,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
   const overlay = document.createElement("div");
+
+ 
+
+ 
 
  
 
@@ -5543,7 +11100,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
   overlay.className = "asClickCustomOverlay";
+
+ 
+
+ 
 
  
 
@@ -5551,7 +11116,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
   overlay.innerHTML = `
+
+ 
+
+ 
 
  
 
@@ -5559,7 +11132,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
       <button type="button" class="asClickCustomClose" onclick="cerrarAuxilioVial()" aria-label="Cerrar">✕</button>
+
+ 
+
+ 
 
  
 
@@ -5567,7 +11148,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
       <h2 id="auxilioVialTitulo">Auxilio Vial</h2>
+
+ 
+
+ 
 
  
 
@@ -5575,11 +11164,23 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
       <div class="asClickOptionList">
 
  
 
+ 
+
+ 
+
         <label class="asClickOption">
+
+ 
+
+ 
 
  
 
@@ -5587,7 +11188,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
           <span>🔋</span><b>Paso de corriente</b>
+
+ 
+
+ 
 
  
 
@@ -5595,7 +11204,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
         <label class="asClickOption">
+
+ 
+
+ 
 
  
 
@@ -5603,11 +11220,23 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
           <span>🛞</span><b>Cambio de llanta</b>
 
  
 
+ 
+
+ 
+
         </label>
+
+ 
+
+ 
 
  
 
@@ -5615,7 +11244,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
           <input type="radio" name="tipoAuxilioVial" value="Surtir gasolina" onchange="seleccionarTipoAuxilioVial()">
+
+ 
+
+ 
 
  
 
@@ -5623,11 +11260,23 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
         </label>
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -5635,7 +11284,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
         <b>⚠ Aviso importante</b>
+
+ 
+
+ 
 
  
 
@@ -5643,7 +11300,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
         <label>
+
+ 
+
+ 
 
  
 
@@ -5651,7 +11316,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
           He leído y acepto que el costo del combustible será cubierto por mí.
+
+ 
+
+ 
 
  
 
@@ -5659,7 +11332,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -5667,7 +11348,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
         <button type="button" class="asClickSecondaryButton" onclick="cerrarAuxilioVial()">Cancelar</button>
+
+ 
+
+ 
 
  
 
@@ -5675,7 +11364,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -5683,7 +11380,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
   `;
+
+ 
+
+ 
 
  
 
@@ -5691,7 +11396,15 @@ function crearInterfazAuxilioVial() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -5699,7 +11412,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
   servicio,
+
+ 
+
+ 
 
  
 
@@ -5707,7 +11428,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
   ubicacion,
+
+ 
+
+ 
 
  
 
@@ -5715,7 +11444,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
   costoCliente = null
+
+ 
+
+ 
 
  
 
@@ -5723,7 +11460,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
   const numeroMembresia =
+
+ 
+
+ 
 
  
 
@@ -5731,7 +11476,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
       ? (
+
+ 
+
+ 
 
  
 
@@ -5739,7 +11492,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
           "Pendiente"
+
+ 
+
+ 
 
  
 
@@ -5747,7 +11508,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
       : "Sin membresía";
+
+ 
+
+ 
 
  
 
@@ -5755,11 +11524,23 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `*SOLICITUD AS CLICK - ${servicio.toUpperCase()}*`,
 
  
 
+ 
+
+ 
+
     "",
+
+ 
+
+ 
 
  
 
@@ -5767,7 +11548,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Tipo de cliente: ${obtenerTipoClienteTexto(perfilActual.tipoCliente)}`,
+
+ 
+
+ 
 
  
 
@@ -5775,11 +11564,23 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Estado: ${obtenerTextoEstado(perfilActual)}`,
 
  
 
+ 
+
+ 
+
     "",
+
+ 
+
+ 
 
  
 
@@ -5787,7 +11588,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Nombre: ${perfilActual.nombre || "No registrado"}`,
+
+ 
+
+ 
 
  
 
@@ -5795,11 +11604,23 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Correo: ${perfilActual.correo || "No registrado"}`,
 
  
 
+ 
+
+ 
+
     "",
+
+ 
+
+ 
 
  
 
@@ -5807,7 +11628,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Marca: ${perfilActual.marca || "No registrada"}`,
+
+ 
+
+ 
 
  
 
@@ -5815,7 +11644,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Color: ${perfilActual.color || "No registrado"}`,
+
+ 
+
+ 
 
  
 
@@ -5823,11 +11660,23 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Serie / VIN: ${perfilActual.serie || "No registrada"}`,
 
  
 
+ 
+
+ 
+
     "",
+
+ 
+
+ 
 
  
 
@@ -5835,7 +11684,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     `Servicio: ${servicio}`,
+
+ 
+
+ 
 
  
 
@@ -5843,7 +11700,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     ...(detalleServicio ? [`Tipo de auxilio: ${detalleServicio}`] : []),
+
+ 
+
+ 
 
  
 
@@ -5851,7 +11716,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
     "",
+
+ 
+
+ 
 
  
 
@@ -5859,7 +11732,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
   ].join("\n");
+
+ 
+
+ 
 
  
 
@@ -5867,7 +11748,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -5875,7 +11764,15 @@ function construirMensajeServicio(
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -5883,7 +11780,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   if (!usuarioActual) return;
+
+ 
+
+ 
 
  
 
@@ -5891,7 +11796,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   const servicioNormalizado = String(servicio || "")
+
+ 
+
+ 
 
  
 
@@ -5899,7 +11812,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     .toLowerCase()
+
+ 
+
+ 
 
  
 
@@ -5907,7 +11828,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     .replace(/[\u0300-\u036f]/g, "");
+
+ 
+
+ 
 
  
 
@@ -5915,7 +11844,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     ajustador: "ajustador",
+
+ 
+
+ 
 
  
 
@@ -5923,7 +11860,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     "auxilio vial": "auxilio_vial",
+
+ 
+
+ 
 
  
 
@@ -5931,7 +11876,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -5939,7 +11892,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     tiposProveedor[servicioNormalizado] ||
+
+ 
+
+ 
 
  
 
@@ -5947,7 +11908,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   const datosCliente = {
+
+ 
+
+ 
 
  
 
@@ -5955,7 +11924,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     telefono: perfilActual.telefono || "",
+
+ 
+
+ 
 
  
 
@@ -5963,7 +11940,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     tipoCliente: perfilActual.tipoCliente || "particular",
+
+ 
+
+ 
 
  
 
@@ -5971,7 +11956,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     numeroMiembro: perfilActual.numeroMiembro || "",
+
+ 
+
+ 
 
  
 
@@ -5979,7 +11972,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -5987,7 +11988,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     marca: perfilActual.marca || "",
+
+ 
+
+ 
 
  
 
@@ -5995,7 +12004,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     color: perfilActual.color || "",
+
+ 
+
+ 
 
  
 
@@ -6003,11 +12020,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     serie: perfilActual.serie || ""
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -6015,7 +12044,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   const coincidenciaUbicacion = ubicacionTexto.match(/[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i);
+
+ 
+
+ 
 
  
 
@@ -6023,11 +12060,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
   const longitud = coincidenciaUbicacion ? Number(coincidenciaUbicacion[2]) : null;
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -6035,7 +12084,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
       firestoreCollection(db, "servicios"),
+
+ 
+
+ 
 
  
 
@@ -6043,7 +12100,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         usuarioId: usuarioActual.uid,
+
+ 
+
+ 
 
  
 
@@ -6051,7 +12116,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         folio,
+
+ 
+
+ 
 
  
 
@@ -6059,11 +12132,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         tipoServicio: tipoProveedor,
 
  
 
+ 
+
+ 
+
         tipoAuxilio: detalleServicio || "",
+
+ 
+
+ 
 
  
 
@@ -6071,7 +12156,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         tipoTarifa,
+
+ 
+
+ 
 
  
 
@@ -6079,7 +12172,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         precioCliente: costoCliente,
+
+ 
+
+ 
 
  
 
@@ -6087,7 +12188,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         moneda: "MXN",
+
+ 
+
+ 
 
  
 
@@ -6095,7 +12204,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         ubicacionDatos: {
+
+ 
+
+ 
 
  
 
@@ -6103,7 +12220,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           longitud,
+
+ 
+
+ 
 
  
 
@@ -6111,7 +12236,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           enlaceGoogleMaps: ubicacionTexto
+
+ 
+
+ 
 
  
 
@@ -6119,7 +12252,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         cliente: datosCliente,
+
+ 
+
+ 
 
  
 
@@ -6127,7 +12268,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         creadoEn: firestoreServerTimestamp(),
+
+ 
+
+ 
 
  
 
@@ -6135,11 +12284,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -6147,11 +12308,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
       firestoreCollection(db, "solicitudes"),
 
  
 
+ 
+
+ 
+
       {
+
+ 
+
+ 
 
  
 
@@ -6159,7 +12332,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         uid: usuarioActual.uid,
+
+ 
+
+ 
 
  
 
@@ -6167,11 +12348,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         servicioId: documentoServicio.id,
 
  
 
+ 
+
+ 
+
         folio,
+
+ 
+
+ 
 
  
 
@@ -6179,7 +12372,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         tipoTarifa,
+
+ 
+
+ 
 
  
 
@@ -6187,7 +12388,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         precioCliente: costoCliente,
+
+ 
+
+ 
 
  
 
@@ -6195,7 +12404,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         moneda: "MXN",
+
+ 
+
+ 
 
  
 
@@ -6203,7 +12420,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           nombre: servicio,
+
+ 
+
+ 
 
  
 
@@ -6211,11 +12436,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           tipoAuxilio: detalleServicio || ""
 
  
 
+ 
+
+ 
+
         },
+
+ 
+
+ 
 
  
 
@@ -6223,7 +12460,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         tipoAuxilio: detalleServicio || "",
+
+ 
+
+ 
 
  
 
@@ -6231,7 +12476,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         vehiculo: datosVehiculo,
+
+ 
+
+ 
 
  
 
@@ -6239,7 +12492,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           latitud,
+
+ 
+
+ 
 
  
 
@@ -6247,7 +12508,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           precision: null,
+
+ 
+
+ 
 
  
 
@@ -6255,7 +12524,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         },
+
+ 
+
+ 
 
  
 
@@ -6263,7 +12540,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           uidProveedor: "",
+
+ 
+
+ 
 
  
 
@@ -6271,7 +12556,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           telefonoProveedor: "",
+
+ 
+
+ 
 
  
 
@@ -6279,11 +12572,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
           tiempoEstimadoMinutos: null
 
  
 
+ 
+
+ 
+
         },
+
+ 
+
+ 
 
  
 
@@ -6291,11 +12596,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
         radioBusquedaKm: 10,
 
  
 
+ 
+
+ 
+
         creadoEn: firestoreServerTimestamp(),
+
+ 
+
+ 
 
  
 
@@ -6303,11 +12620,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -6315,11 +12644,23 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     return folio;
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -6327,7 +12668,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
     return "";
+
+ 
+
+ 
 
  
 
@@ -6335,7 +12684,15 @@ async function guardarSolicitudServicio(servicio, tipoTarifa, ubicacion, detalle
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6343,7 +12700,15 @@ function generarFolioServicio() {
 
  
 
+ 
+
+ 
+
   const fecha = new Date();
+
+ 
+
+ 
 
  
 
@@ -6351,7 +12716,15 @@ function generarFolioServicio() {
 
  
 
+ 
+
+ 
+
   const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+
+ 
+
+ 
 
  
 
@@ -6359,7 +12732,15 @@ function generarFolioServicio() {
 
  
 
+ 
+
+ 
+
   const aleatorio = Math.floor(1000 + Math.random() * 9000);
+
+ 
+
+ 
 
  
 
@@ -6367,7 +12748,15 @@ function generarFolioServicio() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6375,11 +12764,23 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
   if (!usuarioActual) return;
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -6387,7 +12788,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
       firestoreCollection(db, "servicios"),
+
+ 
+
+ 
 
  
 
@@ -6395,7 +12804,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -6403,7 +12820,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
     historialServicios = resultado.docs
+
+ 
+
+ 
 
  
 
@@ -6411,7 +12836,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
         id: documento.id,
+
+ 
+
+ 
 
  
 
@@ -6419,7 +12852,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
       }))
+
+ 
+
+ 
 
  
 
@@ -6427,7 +12868,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
     actualizarResumenHistorial();
+
+ 
+
+ 
 
  
 
@@ -6435,7 +12884,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -6443,7 +12900,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
     renderizarHistorial([]);
+
+ 
+
+ 
 
  
 
@@ -6451,7 +12916,15 @@ async function cargarHistorialServicios() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6459,7 +12932,15 @@ function obtenerMilisegundos(servicio) {
 
  
 
+ 
+
+ 
+
   const fecha = servicio.creadoEn || servicio.fechaCreacion || servicio.fecha || "";
+
+ 
+
+ 
 
  
 
@@ -6467,11 +12948,23 @@ function obtenerMilisegundos(servicio) {
 
  
 
+ 
+
+ 
+
     return fecha.toDate().getTime();
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -6479,11 +12972,23 @@ function obtenerMilisegundos(servicio) {
 
  
 
+ 
+
+ 
+
   return Number.isNaN(valor) ? 0 : valor;
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6491,7 +12996,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
   const estadosProceso = [
+
+ 
+
+ 
 
  
 
@@ -6499,7 +13012,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     "asignado",
+
+ 
+
+ 
 
  
 
@@ -6507,7 +13028,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     "en_proceso",
+
+ 
+
+ 
 
  
 
@@ -6515,7 +13044,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     "arribo"
+
+ 
+
+ 
 
  
 
@@ -6523,11 +13060,23 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
   actualizarTexto("historialTotal", String(historialServicios.length));
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -6535,7 +13084,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     String(historialServicios.filter(item =>
+
+ 
+
+ 
 
  
 
@@ -6543,7 +13100,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     ).length)
+
+ 
+
+ 
 
  
 
@@ -6551,7 +13116,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
   actualizarTexto(
+
+ 
+
+ 
 
  
 
@@ -6559,7 +13132,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     String(historialServicios.filter(item =>
+
+ 
+
+ 
 
  
 
@@ -6567,7 +13148,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
         normalizarEstado(item.estado)
+
+ 
+
+ 
 
  
 
@@ -6575,11 +13164,23 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     ).length)
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -6587,7 +13188,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
     "historialCancelados",
+
+ 
+
+ 
 
  
 
@@ -6595,7 +13204,15 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
       ["cancelado", "cancelada"].includes(normalizarEstado(item.estado))
+
+ 
+
+ 
 
  
 
@@ -6603,11 +13220,23 @@ function actualizarResumenHistorial() {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6615,7 +13244,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
   const busqueda =
+
+ 
+
+ 
 
  
 
@@ -6623,7 +13260,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       ?.value.trim().toLowerCase() || "";
+
+ 
+
+ 
 
  
 
@@ -6631,7 +13276,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
     document.getElementById("filtroEstadoHistorial")?.value || "todos";
+
+ 
+
+ 
 
  
 
@@ -6639,7 +13292,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
     document.getElementById("filtroTipoHistorial")?.value || "todos";
+
+ 
+
+ 
 
  
 
@@ -6647,7 +13308,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
     const vehiculo = item.vehiculo || {};
+
+ 
+
+ 
 
  
 
@@ -6655,7 +13324,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       item.folio,
+
+ 
+
+ 
 
  
 
@@ -6663,7 +13340,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       item.tipoServicio,
+
+ 
+
+ 
 
  
 
@@ -6671,7 +13356,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       vehiculo.subMarca,
+
+ 
+
+ 
 
  
 
@@ -6679,7 +13372,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       item.marca,
+
+ 
+
+ 
 
  
 
@@ -6687,7 +13388,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       item.placas
+
+ 
+
+ 
 
  
 
@@ -6695,7 +13404,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       .filter(Boolean)
+
+ 
+
+ 
 
  
 
@@ -6703,7 +13420,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       .toLowerCase();
+
+ 
+
+ 
 
  
 
@@ -6711,11 +13436,23 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
     const tipoItem = String(item.servicio || item.tipoServicio || "")
 
  
 
+ 
+
+ 
+
       .trim()
+
+ 
+
+ 
 
  
 
@@ -6723,7 +13460,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
     return (
+
+ 
+
+ 
 
  
 
@@ -6731,7 +13476,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
       (estado === "todos" || estadoItem === estado) &&
+
+ 
+
+ 
 
  
 
@@ -6739,11 +13492,23 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
     );
 
  
 
+ 
+
+ 
+
   });
+
+ 
+
+ 
 
  
 
@@ -6751,7 +13516,15 @@ function filtrarHistorial() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6759,7 +13532,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
   const cuerpo = document.getElementById("historialServiciosBody");
+
+ 
+
+ 
 
  
 
@@ -6767,7 +13548,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
   if (!servicios.length) {
+
+ 
+
+ 
 
  
 
@@ -6775,7 +13564,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
       <tr class="emptyHistoryRow">
+
+ 
+
+ 
 
  
 
@@ -6783,7 +13580,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
           <div class="emptyHistory">
+
+ 
+
+ 
 
  
 
@@ -6791,7 +13596,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
             <b>No hay servicios para mostrar</b>
+
+ 
+
+ 
 
  
 
@@ -6799,7 +13612,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
           </div>
+
+ 
+
+ 
 
  
 
@@ -6807,7 +13628,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
       </tr>
+
+ 
+
+ 
 
  
 
@@ -6815,11 +13644,23 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -6827,7 +13668,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
     const vehiculo = item.vehiculo || {};
+
+ 
+
+ 
 
  
 
@@ -6835,7 +13684,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
     const estado = normalizarEstado(item.estado || "solicitado");
+
+ 
+
+ 
 
  
 
@@ -6843,7 +13700,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
       vehiculo.marca || item.marca,
+
+ 
+
+ 
 
  
 
@@ -6851,7 +13716,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
     ].filter(Boolean).join(" ") || "Vehículo no registrado";
+
+ 
+
+ 
 
  
 
@@ -6859,7 +13732,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
     return `
+
+ 
+
+ 
 
  
 
@@ -6867,7 +13748,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
         <td><b>${escaparHtml(item.folio || item.id.slice(0, 8).toUpperCase())}</b></td>
+
+ 
+
+ 
 
  
 
@@ -6875,7 +13764,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
         <td>${escaparHtml(nombreVehiculo)}<br><small>${escaparHtml(placas)}</small></td>
+
+ 
+
+ 
 
  
 
@@ -6883,7 +13780,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
         <td><span class="status ${obtenerClaseEstado(estado)}">${escaparHtml(obtenerEtiquetaEstado(estado))}</span></td>
+
+ 
+
+ 
 
  
 
@@ -6891,7 +13796,15 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
       </tr>
+
+ 
+
+ 
 
  
 
@@ -6899,11 +13812,23 @@ function renderizarHistorial(servicios) {
 
  
 
+ 
+
+ 
+
   }).join("");
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6911,7 +13836,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
   const valor = item.creadoEn || item.fechaCreacion || item.fecha || "";
+
+ 
+
+ 
 
  
 
@@ -6919,7 +13852,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
   if (valor && typeof valor.toDate === "function") {
+
+ 
+
+ 
 
  
 
@@ -6927,7 +13868,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
   } else {
+
+ 
+
+ 
 
  
 
@@ -6935,7 +13884,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -6943,7 +13900,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
   return fecha.toLocaleDateString("es-MX", {
+
+ 
+
+ 
 
  
 
@@ -6951,7 +13916,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
     month: "short",
+
+ 
+
+ 
 
  
 
@@ -6959,7 +13932,15 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
     hour: "2-digit",
+
+ 
+
+ 
 
  
 
@@ -6967,11 +13948,23 @@ function formatearFechaServicio(item) {
 
  
 
+ 
+
+ 
+
   });
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -6979,7 +13972,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
   const etiquetas = {
+
+ 
+
+ 
 
  
 
@@ -6987,7 +13988,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
     asignado: "Asignado",
+
+ 
+
+ 
 
  
 
@@ -6995,7 +14004,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
     en_camino: "En camino",
+
+ 
+
+ 
 
  
 
@@ -7003,7 +14020,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
     en_proceso: "En proceso",
+
+ 
+
+ 
 
  
 
@@ -7011,7 +14036,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
     terminado: "Finalizado",
+
+ 
+
+ 
 
  
 
@@ -7019,7 +14052,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
     cancelado: "Cancelado",
+
+ 
+
+ 
 
  
 
@@ -7027,7 +14068,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -7035,7 +14084,15 @@ function obtenerEtiquetaEstado(estado) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -7043,7 +14100,15 @@ function obtenerClaseEstado(estado) {
 
  
 
+ 
+
+ 
+
   if (["finalizado", "terminado", "completado"].includes(estado)) {
+
+ 
+
+ 
 
  
 
@@ -7051,7 +14116,15 @@ function obtenerClaseEstado(estado) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -7059,11 +14132,23 @@ function obtenerClaseEstado(estado) {
 
  
 
+ 
+
+ 
+
     return "cancelled";
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -7071,7 +14156,15 @@ function obtenerClaseEstado(estado) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -7079,7 +14172,15 @@ function escaparHtml(valor) {
 
  
 
+ 
+
+ 
+
   return String(valor ?? "")
+
+ 
+
+ 
 
  
 
@@ -7087,7 +14188,15 @@ function escaparHtml(valor) {
 
  
 
+ 
+
+ 
+
     .replaceAll("<", "&lt;")
+
+ 
+
+ 
 
  
 
@@ -7095,7 +14204,15 @@ function escaparHtml(valor) {
 
  
 
+ 
+
+ 
+
     .replaceAll('"', "&quot;")
+
+ 
+
+ 
 
  
 
@@ -7103,7 +14220,15 @@ function escaparHtml(valor) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -7111,7 +14236,15 @@ function escaparAtributo(valor) {
 
  
 
+ 
+
+ 
+
   return String(valor ?? "")
+
+ 
+
+ 
 
  
 
@@ -7119,7 +14252,15 @@ function escaparAtributo(valor) {
 
  
 
+ 
+
+ 
+
     .replaceAll("'", "\\'")
+
+ 
+
+ 
 
  
 
@@ -7127,7 +14268,15 @@ function escaparAtributo(valor) {
 
  
 
+ 
+
+ 
+
     .replaceAll("\r", " ");
+
+ 
+
+ 
 
  
 
@@ -7135,7 +14284,15 @@ function escaparAtributo(valor) {
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -7143,7 +14300,15 @@ function escaparAtributo(valor) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -7151,7 +14316,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
   return new Promise(resolve => {
+
+ 
+
+ 
 
  
 
@@ -7159,7 +14332,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
       resolve(
+
+ 
+
+ 
 
  
 
@@ -7167,7 +14348,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
       );
+
+ 
+
+ 
 
  
 
@@ -7175,7 +14364,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -7183,7 +14380,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
       posicion => {
+
+ 
+
+ 
 
  
 
@@ -7191,7 +14396,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
           posicion.coords.latitude;
+
+ 
+
+ 
 
  
 
@@ -7199,11 +14412,23 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
           posicion.coords.longitude;
 
  
 
+ 
+
+ 
+
         resolve(
+
+ 
+
+ 
 
  
 
@@ -7211,11 +14436,23 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
         );
 
  
 
+ 
+
+ 
+
       },
+
+ 
+
+ 
 
  
 
@@ -7223,7 +14460,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
         resolve(
+
+ 
+
+ 
 
  
 
@@ -7231,7 +14476,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
         );
+
+ 
+
+ 
 
  
 
@@ -7239,7 +14492,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
       {
+
+ 
+
+ 
 
  
 
@@ -7247,7 +14508,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
         timeout: 8000,
+
+ 
+
+ 
 
  
 
@@ -7255,11 +14524,23 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -7267,7 +14548,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -7275,7 +14564,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
    ALERTAS DE EMERGENCIA
+
+ 
+
+ 
 
  
 
@@ -7283,7 +14580,15 @@ function obtenerUbicacion() {
 
  
 
+ 
+
+ 
+
 async function activarAlerta(tipo) {
+
+ 
+
+ 
 
  
 
@@ -7291,7 +14596,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     mostrarModal(
+
+ 
+
+ 
 
  
 
@@ -7299,7 +14612,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "Función exclusiva para miembros",
+
+ 
+
+ 
 
  
 
@@ -7307,7 +14628,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -7315,7 +14644,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -7323,7 +14660,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     `¿Confirmas que deseas activar la alerta de ${tipo}? Esta función debe utilizarse únicamente en una emergencia real.`
+
+ 
+
+ 
 
  
 
@@ -7331,7 +14676,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
   if (!confirmar) return;
+
+ 
+
+ 
 
  
 
@@ -7339,7 +14692,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     const ubicacion = await obtenerUbicacion();
+
+ 
+
+ 
 
  
 
@@ -7347,7 +14708,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     const nombrePublico = String(
+
+ 
+
+ 
 
  
 
@@ -7355,7 +14724,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     )
+
+ 
+
+ 
 
  
 
@@ -7363,7 +14740,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       .split(/\s+/)[0];
+
+ 
+
+ 
 
  
 
@@ -7371,7 +14756,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       perfilActual.serie || ""
+
+ 
+
+ 
 
  
 
@@ -7379,7 +14772,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     const seriePublica = serieCompleta
+
+ 
+
+ 
 
  
 
@@ -7387,7 +14788,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       : "No registrada";
+
+ 
+
+ 
 
  
 
@@ -7395,11 +14804,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       firestoreCollection(db, "alertasEmergencia"),
 
  
 
+ 
+
+ 
+
       {
+
+ 
+
+ 
 
  
 
@@ -7407,7 +14828,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         tipo,
+
+ 
+
+ 
 
  
 
@@ -7415,11 +14844,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         usuarioId: usuarioActual?.uid || "",
 
  
 
+ 
+
+ 
+
         uid: usuarioActual?.uid || "",
+
+ 
+
+ 
 
  
 
@@ -7427,7 +14868,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         cliente: {
+
+ 
+
+ 
 
  
 
@@ -7435,11 +14884,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         },
 
  
 
+ 
+
+ 
+
         vehiculo: {
+
+ 
+
+ 
 
  
 
@@ -7447,7 +14908,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
           subMarca: perfilActual.subMarca || "",
+
+ 
+
+ 
 
  
 
@@ -7455,7 +14924,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
           placas: perfilActual.placas || "",
+
+ 
+
+ 
 
  
 
@@ -7463,7 +14940,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         },
+
+ 
+
+ 
 
  
 
@@ -7471,11 +14956,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         ubicacionInicial: ubicacion,
 
  
 
+ 
+
+ 
+
         creadoEn: firestoreServerTimestamp(),
+
+ 
+
+ 
 
  
 
@@ -7483,7 +14980,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         ultimaActualizacion: new Date().toISOString(),
+
+ 
+
+ 
 
  
 
@@ -7491,11 +14996,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -7503,7 +15020,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       firestoreDoc(
+
+ 
+
+ 
 
  
 
@@ -7511,7 +15036,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         "alertasEmergencia",
+
+ 
+
+ 
 
  
 
@@ -7519,7 +15052,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         "privado",
+
+ 
+
+ 
 
  
 
@@ -7527,11 +15068,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       ),
 
  
 
+ 
+
+ 
+
       {
+
+ 
+
+ 
 
  
 
@@ -7539,7 +15092,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
           nombre: perfilActual.nombre || "",
+
+ 
+
+ 
 
  
 
@@ -7547,11 +15108,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
           correo: perfilActual.correo || ""
 
  
 
+ 
+
+ 
+
         },
+
+ 
+
+ 
 
  
 
@@ -7559,7 +15132,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
           serie: perfilActual.serie || ""
+
+ 
+
+ 
 
  
 
@@ -7567,7 +15148,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         usuarioId: usuarioActual?.uid || "",
+
+ 
+
+ 
 
  
 
@@ -7575,7 +15164,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         creadoEn: firestoreServerTimestamp(),
+
+ 
+
+ 
 
  
 
@@ -7583,11 +15180,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -7595,7 +15204,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     await firestoreUpdateDoc(
+
+ 
+
+ 
 
  
 
@@ -7603,7 +15220,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       {
+
+ 
+
+ 
 
  
 
@@ -7611,7 +15236,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
         enlaceSeguimiento,
+
+ 
+
+ 
 
  
 
@@ -7619,11 +15252,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -7631,7 +15276,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       ubicacion?.enlaceGoogleMaps ||
+
+ 
+
+ 
 
  
 
@@ -7639,7 +15292,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "Ubicación no disponible";
+
+ 
+
+ 
 
  
 
@@ -7647,11 +15308,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       `*🚨 ALERTA AS CLICK - ${tipo.toUpperCase()}*`,
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -7659,11 +15332,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "Estado: EN SEGUIMIENTO",
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -7671,7 +15356,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       `Membresía: ${perfilActual.numeroMiembro || "No registrada"}`,
+
+ 
+
+ 
 
  
 
@@ -7679,7 +15372,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -7687,7 +15388,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       `Marca: ${perfilActual.marca || "No registrada"}`,
+
+ 
+
+ 
 
  
 
@@ -7695,7 +15404,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       `Color: ${perfilActual.color || "No registrado"}`,
+
+ 
+
+ 
 
  
 
@@ -7703,11 +15420,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       `Serie: ${seriePublica}`,
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -7715,7 +15444,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -7723,11 +15460,23 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       enlaceSeguimiento,
 
  
 
+ 
+
+ 
+
       "",
+
+ 
+
+ 
 
  
 
@@ -7735,7 +15484,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "• Voy para allá",
+
+ 
+
+ 
 
  
 
@@ -7743,7 +15500,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "• Cliente está bien",
+
+ 
+
+ 
 
  
 
@@ -7751,7 +15516,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "• Vehículo recuperado",
+
+ 
+
+ 
 
  
 
@@ -7759,7 +15532,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "⚠ Esta alerta fue enviada desde el botón de emergencia de AS CLICK."
+
+ 
+
+ 
 
  
 
@@ -7767,7 +15548,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     const url =
+
+ 
+
+ 
 
  
 
@@ -7775,7 +15564,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       `?text=${encodeURIComponent(mensaje)}`;
+
+ 
+
+ 
 
  
 
@@ -7783,7 +15580,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -7791,7 +15596,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     mostrarModal(
+
+ 
+
+ 
 
  
 
@@ -7799,7 +15612,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
       "No fue posible activar la alerta",
+
+ 
+
+ 
 
  
 
@@ -7807,7 +15628,15 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -7815,7 +15644,17 @@ async function activarAlerta(tipo) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
+
+ 
 
  
 
@@ -7825,7 +15664,15 @@ function generarFolioEmergencia() {
 
  
 
+ 
+
+ 
+
   const fecha = new Date();
+
+ 
+
+ 
 
  
 
@@ -7833,7 +15680,15 @@ function generarFolioEmergencia() {
 
  
 
+ 
+
+ 
+
   const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+
+ 
+
+ 
 
  
 
@@ -7841,7 +15696,15 @@ function generarFolioEmergencia() {
 
  
 
+ 
+
+ 
+
   const hora = String(fecha.getHours()).padStart(2, "0");
+
+ 
+
+ 
 
  
 
@@ -7849,7 +15712,15 @@ function generarFolioEmergencia() {
 
  
 
+ 
+
+ 
+
   const aleatorio = Math.floor(100 + Math.random() * 900);
+
+ 
+
+ 
 
  
 
@@ -7857,7 +15728,15 @@ function generarFolioEmergencia() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -7865,7 +15744,15 @@ function generarEnlaceSeguimiento(idAlerta) {
 
  
 
+ 
+
+ 
+
   const rutaActual = window.location.pathname;
+
+ 
+
+ 
 
  
 
@@ -7873,7 +15760,15 @@ function generarEnlaceSeguimiento(idAlerta) {
 
  
 
+ 
+
+ 
+
   return `${window.location.origin}${carpetaBase}seguimiento.html?id=${encodeURIComponent(idAlerta)}`;
+
+ 
+
+ 
 
  
 
@@ -7881,7 +15776,15 @@ function generarEnlaceSeguimiento(idAlerta) {
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -7889,7 +15792,15 @@ function generarEnlaceSeguimiento(idAlerta) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -7897,7 +15808,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
   const mensaje = [
+
+ 
+
+ 
 
  
 
@@ -7905,7 +15824,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
     "",
+
+ 
+
+ 
 
  
 
@@ -7913,7 +15840,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
     `Teléfono: ${perfilActual.telefono || ""}`,
+
+ 
+
+ 
 
  
 
@@ -7921,7 +15856,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
       perfilActual.tieneMembresia
+
+ 
+
+ 
 
  
 
@@ -7929,7 +15872,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
             perfilActual.numeroMiembro ||
+
+ 
+
+ 
 
  
 
@@ -7937,7 +15888,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
           )
+
+ 
+
+ 
 
  
 
@@ -7945,7 +15904,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
     }`
+
+ 
+
+ 
 
  
 
@@ -7953,7 +15920,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
   const url =
+
+ 
+
+ 
 
  
 
@@ -7961,7 +15936,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
     `?text=${encodeURIComponent(mensaje)}`;
+
+ 
+
+ 
 
  
 
@@ -7969,7 +15952,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
     url,
+
+ 
+
+ 
 
  
 
@@ -7977,7 +15968,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
     "noopener,noreferrer"
+
+ 
+
+ 
 
  
 
@@ -7985,11 +15984,23 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -7997,7 +16008,15 @@ function hablarAsesor() {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -8005,7 +16024,15 @@ function verDetalle(folio) {
 
  
 
+ 
+
+ 
+
   mostrarModal(
+
+ 
+
+ 
 
  
 
@@ -8013,7 +16040,15 @@ function verDetalle(folio) {
 
  
 
+ 
+
+ 
+
     `Servicio ${folio}`,
+
+ 
+
+ 
 
  
 
@@ -8021,11 +16056,23 @@ function verDetalle(folio) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8033,11 +16080,23 @@ function verMembresia() {
 
  
 
+ 
+
+ 
+
   cambiarSeccion("beneficios");
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8045,7 +16104,15 @@ function agregarVehiculo() {
 
  
 
+ 
+
+ 
+
   const overlay = document.getElementById("vehicleModalOverlay");
+
+ 
+
+ 
 
  
 
@@ -8053,7 +16120,15 @@ function agregarVehiculo() {
 
  
 
+ 
+
+ 
+
   const error = document.getElementById("vehicleFormError");
+
+ 
+
+ 
 
  
 
@@ -8061,7 +16136,15 @@ function agregarVehiculo() {
 
  
 
+ 
+
+ 
+
   if (error) error.textContent = "";
+
+ 
+
+ 
 
  
 
@@ -8069,7 +16152,15 @@ function agregarVehiculo() {
 
  
 
+ 
+
+ 
+
   if (principal) principal.checked = vehiculosUsuario.length === 0;
+
+ 
+
+ 
 
  
 
@@ -8077,7 +16168,15 @@ function agregarVehiculo() {
 
  
 
+ 
+
+ 
+
   overlay?.setAttribute("aria-hidden", "false");
+
+ 
+
+ 
 
  
 
@@ -8085,7 +16184,15 @@ function agregarVehiculo() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8093,7 +16200,15 @@ function cerrarModalVehiculo(event = null) {
 
  
 
+ 
+
+ 
+
   if (event && event.target.id !== "vehicleModalOverlay") return;
+
+ 
+
+ 
 
  
 
@@ -8101,7 +16216,15 @@ function cerrarModalVehiculo(event = null) {
 
  
 
+ 
+
+ 
+
   overlay?.classList.remove("active");
+
+ 
+
+ 
 
  
 
@@ -8109,11 +16232,23 @@ function cerrarModalVehiculo(event = null) {
 
  
 
+ 
+
+ 
+
   document.body.style.overflow = "";
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8121,7 +16256,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
   const lista = document.getElementById("vehiclesList");
+
+ 
+
+ 
 
  
 
@@ -8129,7 +16272,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
   lista.innerHTML = `
+
+ 
+
+ 
 
  
 
@@ -8137,7 +16288,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       <span>🚙</span>
+
+ 
+
+ 
 
  
 
@@ -8145,7 +16304,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     </div>
+
+ 
+
+ 
 
  
 
@@ -8153,7 +16320,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -8161,7 +16336,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       db,
+
+ 
+
+ 
 
  
 
@@ -8169,7 +16352,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       usuarioActual.uid,
+
+ 
+
+ 
 
  
 
@@ -8177,7 +16368,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -8185,7 +16384,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     if (resultado.empty && (perfilActual.marca || perfilActual.placas || perfilActual.serie)) {
+
+ 
+
+ 
 
  
 
@@ -8193,7 +16400,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         db,
+
+ 
+
+ 
 
  
 
@@ -8201,7 +16416,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         usuarioActual.uid,
+
+ 
+
+ 
 
  
 
@@ -8209,7 +16432,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         "vehiculo-principal"
+
+ 
+
+ 
 
  
 
@@ -8217,7 +16448,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       await firestoreSetDoc(referenciaInicial, {
+
+ 
+
+ 
 
  
 
@@ -8225,7 +16464,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         subMarca: perfilActual.subMarca || "",
+
+ 
+
+ 
 
  
 
@@ -8233,7 +16480,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         placas: String(perfilActual.placas || "").toUpperCase(),
+
+ 
+
+ 
 
  
 
@@ -8241,7 +16496,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         principal: true,
+
+ 
+
+ 
 
  
 
@@ -8249,7 +16512,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         estadoMembresiaVehiculo:
+
+ 
+
+ 
 
  
 
@@ -8257,11 +16528,23 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
             ? "activo"
 
  
 
+ 
+
+ 
+
             : "sin_membresia",
+
+ 
+
+ 
 
  
 
@@ -8269,7 +16552,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         creadoEn: firestoreServerTimestamp()
+
+ 
+
+ 
 
  
 
@@ -8277,11 +16568,23 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       resultado = await firestoreGetDocs(referenciaVehiculos);
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8289,7 +16592,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       id: documento.id,
+
+ 
+
+ 
 
  
 
@@ -8297,7 +16608,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     }));
+
+ 
+
+ 
 
  
 
@@ -8305,7 +16624,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       await establecerVehiculoPrincipal(vehiculosUsuario[0].id, false);
+
+ 
+
+ 
 
  
 
@@ -8313,7 +16640,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8321,11 +16656,23 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     renderizarVehiculos();
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -8333,7 +16680,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
     vehiculosUsuario = [];
+
+ 
+
+ 
 
  
 
@@ -8341,7 +16696,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       <div class="vehiclesEmptyState">
+
+ 
+
+ 
 
  
 
@@ -8349,7 +16712,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
         <b>No fue posible cargar los vehículos</b>
+
+ 
+
+ 
 
  
 
@@ -8357,7 +16728,15 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -8365,11 +16744,23 @@ async function cargarVehiculos() {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8377,11 +16768,23 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
   const lista = document.getElementById("vehiclesList");
 
  
 
+ 
+
+ 
+
   if (!lista) return;
+
+ 
+
+ 
 
  
 
@@ -8389,7 +16792,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
     lista.innerHTML = `
+
+ 
+
+ 
 
  
 
@@ -8397,7 +16808,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
         <span>🚙</span>
+
+ 
+
+ 
 
  
 
@@ -8405,7 +16824,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
         <p>Presiona “Agregar vehículo” para registrar el primero.</p>
+
+ 
+
+ 
 
  
 
@@ -8413,7 +16840,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
     `;
+
+ 
+
+ 
 
  
 
@@ -8421,7 +16856,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -8429,7 +16872,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
     const nombre = [vehiculo.marca, vehiculo.subMarca].filter(Boolean).join(" ") || "Vehículo";
+
+ 
+
+ 
 
  
 
@@ -8437,7 +16888,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
       (vehiculo.membresiaAplicada === true ? "activo" : "sin_membresia");
+
+ 
+
+ 
 
  
 
@@ -8445,7 +16904,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
       estadoVehiculo === "activo"
+
+ 
+
+ 
 
  
 
@@ -8453,7 +16920,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
         : estadoVehiculo === "pendiente_autorizacion"
+
+ 
+
+ 
 
  
 
@@ -8461,11 +16936,23 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
           : "⚠ Sin beneficios de membresía";
 
  
 
+ 
+
+ 
+
     return `
+
+ 
+
+ 
 
  
 
@@ -8473,7 +16960,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
         <div class="savedVehicleIcon">🚙</div>
+
+ 
+
+ 
 
  
 
@@ -8481,7 +16976,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
           <h3>${escaparHtml(nombre)}</h3>
+
+ 
+
+ 
 
  
 
@@ -8489,7 +16992,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
           <p>Color: ${escaparHtml(vehiculo.color || "Sin registrar")}</p>
+
+ 
+
+ 
 
  
 
@@ -8497,11 +17008,23 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
           <small class="vehicleMembershipStatus">${textoMembresiaVehiculo}</small>
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -8509,7 +17032,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
           ${vehiculo.principal
+
+ 
+
+ 
 
  
 
@@ -8517,7 +17048,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
             : `<button type="button" onclick="establecerVehiculoPrincipal('${escaparAtributo(vehiculo.id)}')">Usar como principal</button>`}
+
+ 
+
+ 
 
  
 
@@ -8525,7 +17064,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -8533,7 +17080,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
     `;
+
+ 
+
+ 
 
  
 
@@ -8541,7 +17096,15 @@ function renderizarVehiculos() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8549,7 +17112,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   event?.preventDefault();
+
+ 
+
+ 
 
  
 
@@ -8557,7 +17128,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   const boton = document.getElementById("guardarVehiculoButton");
+
+ 
+
+ 
 
  
 
@@ -8565,7 +17144,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   const marca = document.getElementById("nuevoVehiculoMarca")?.value.trim() || "";
+
+ 
+
+ 
 
  
 
@@ -8573,7 +17160,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   const color = document.getElementById("nuevoVehiculoColor")?.value.trim() || "";
+
+ 
+
+ 
 
  
 
@@ -8581,7 +17176,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   const serie = document.getElementById("nuevoVehiculoSerie")?.value.trim().toUpperCase() || "";
+
+ 
+
+ 
 
  
 
@@ -8589,7 +17192,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   const coberturaSeleccionada =
+
+ 
+
+ 
 
  
 
@@ -8597,7 +17208,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     "sin_membresia";
+
+ 
+
+ 
 
  
 
@@ -8605,7 +17224,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   if (!marca || !subMarca || !color || !placas || !serie) {
+
+ 
+
+ 
 
  
 
@@ -8613,11 +17240,23 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -8625,7 +17264,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     if (error) {
+
+ 
+
+ 
 
  
 
@@ -8633,7 +17280,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8641,7 +17296,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -8649,7 +17312,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     if (error) error.textContent = "Ya tienes un vehículo registrado con esas placas.";
+
+ 
+
+ 
 
  
 
@@ -8657,7 +17328,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -8665,7 +17344,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     boton.disabled = true;
+
+ 
+
+ 
 
  
 
@@ -8673,7 +17360,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -8681,7 +17376,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -8689,7 +17392,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     if (debeSerPrincipal) {
+
+ 
+
+ 
 
  
 
@@ -8697,7 +17408,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         firestoreUpdateDoc(
+
+ 
+
+ 
 
  
 
@@ -8705,11 +17424,23 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
           { principal: false }
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -8717,7 +17448,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8725,7 +17464,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
       firestoreCollection(db, "usuarios", usuarioActual.uid, "vehiculos"),
+
+ 
+
+ 
 
  
 
@@ -8733,7 +17480,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         marca,
+
+ 
+
+ 
 
  
 
@@ -8741,7 +17496,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         color,
+
+ 
+
+ 
 
  
 
@@ -8749,7 +17512,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         serie,
+
+ 
+
+ 
 
  
 
@@ -8757,7 +17528,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         membresiaAplicada: false,
+
+ 
+
+ 
 
  
 
@@ -8765,7 +17544,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
           solicitaAutorizacion
+
+ 
+
+ 
 
  
 
@@ -8773,7 +17560,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
             : "sin_membresia",
+
+ 
+
+ 
 
  
 
@@ -8781,11 +17576,23 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         numeroMembresiaSolicitada:
 
  
 
+ 
+
+ 
+
           solicitaAutorizacion
+
+ 
+
+ 
 
  
 
@@ -8793,7 +17600,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
             : "",
+
+ 
+
+ 
 
  
 
@@ -8801,7 +17616,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
           solicitaAutorizacion
+
+ 
+
+ 
 
  
 
@@ -8809,7 +17632,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
             : null,
+
+ 
+
+ 
 
  
 
@@ -8817,11 +17648,23 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
       }
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -8829,7 +17672,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
       await actualizarVehiculoPrincipalUsuario({
+
+ 
+
+ 
 
  
 
@@ -8837,7 +17688,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         marca,
+
+ 
+
+ 
 
  
 
@@ -8845,7 +17704,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         color,
+
+ 
+
+ 
 
  
 
@@ -8853,7 +17720,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
         serie,
+
+ 
+
+ 
 
  
 
@@ -8861,11 +17736,23 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
       });
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8873,7 +17760,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     await cargarVehiculos();
+
+ 
+
+ 
 
  
 
@@ -8881,7 +17776,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     console.error("Error al guardar el vehículo:", errorGuardar);
+
+ 
+
+ 
 
  
 
@@ -8889,7 +17792,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
   } finally {
+
+ 
+
+ 
 
  
 
@@ -8897,7 +17808,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
       boton.disabled = false;
+
+ 
+
+ 
 
  
 
@@ -8905,7 +17824,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8913,7 +17840,15 @@ async function guardarNuevoVehiculo(event) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8921,11 +17856,23 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
   if (!usuarioActual || !idVehiculo) return;
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -8933,7 +17880,15 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
       firestoreUpdateDoc(
+
+ 
+
+ 
 
  
 
@@ -8941,11 +17896,23 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
         { principal: item.id === idVehiculo }
 
  
 
+ 
+
+ 
+
       )
+
+ 
+
+ 
 
  
 
@@ -8953,7 +17920,15 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
     const seleccionado = vehiculosUsuario.find(item => item.id === idVehiculo);
+
+ 
+
+ 
 
  
 
@@ -8961,11 +17936,23 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
       await actualizarVehiculoPrincipalUsuario({ ...seleccionado, principal: true });
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -8973,7 +17960,15 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -8981,7 +17976,15 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
     mostrarModal("⚠", "No fue posible actualizar", "Inténtalo nuevamente en unos momentos.");
+
+ 
+
+ 
 
  
 
@@ -8989,7 +17992,15 @@ async function establecerVehiculoPrincipal(idVehiculo, recargar = true) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -8997,7 +18008,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
   if (!usuarioActual || !vehiculo) return;
+
+ 
+
+ 
 
  
 
@@ -9005,7 +18024,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
     marca: vehiculo.marca || "",
+
+ 
+
+ 
 
  
 
@@ -9013,7 +18040,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
     color: vehiculo.color || "",
+
+ 
+
+ 
 
  
 
@@ -9021,7 +18056,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
     serie: vehiculo.serie || "",
+
+ 
+
+ 
 
  
 
@@ -9029,7 +18072,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
       id: vehiculo.id || "",
+
+ 
+
+ 
 
  
 
@@ -9037,7 +18088,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
       subMarca: vehiculo.subMarca || "",
+
+ 
+
+ 
 
  
 
@@ -9045,7 +18104,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
       placas: vehiculo.placas || "",
+
+ 
+
+ 
 
  
 
@@ -9053,7 +18120,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
       membresiaAplicada: vehiculo.membresiaAplicada === true,
+
+ 
+
+ 
 
  
 
@@ -9061,7 +18136,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
         vehiculo.estadoMembresiaVehiculo ||
+
+ 
+
+ 
 
  
 
@@ -9069,11 +18152,23 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
       requiereAutorizacion: vehiculo.requiereAutorizacion === true
 
  
 
+ 
+
+ 
+
     },
+
+ 
+
+ 
 
  
 
@@ -9081,7 +18176,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -9089,7 +18192,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
     firestoreDoc(db, "usuarios", usuarioActual.uid),
+
+ 
+
+ 
 
  
 
@@ -9097,11 +18208,23 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
     { merge: true }
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -9109,7 +18232,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
   actualizarVehiculoPantalla(perfilActual);
+
+ 
+
+ 
 
  
 
@@ -9117,7 +18248,15 @@ async function actualizarVehiculoPrincipalUsuario(vehiculo) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9125,7 +18264,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
   if (!usuarioActual || !idVehiculo || !firestoreDeleteDoc) return;
+
+ 
+
+ 
 
  
 
@@ -9133,7 +18280,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
   if (!vehiculo) return;
+
+ 
+
+ 
 
  
 
@@ -9141,7 +18296,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -9149,11 +18312,23 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
       firestoreDoc(db, "usuarios", usuarioActual.uid, "vehiculos", idVehiculo)
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -9161,7 +18336,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
     if (vehiculo.principal && vehiculosUsuario.length) {
+
+ 
+
+ 
 
  
 
@@ -9169,7 +18352,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
     } else if (vehiculo.principal) {
+
+ 
+
+ 
 
  
 
@@ -9177,7 +18368,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
         id: "", marca: "", subMarca: "", color: "", placas: "", serie: ""
+
+ 
+
+ 
 
  
 
@@ -9185,7 +18384,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -9193,7 +18400,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -9201,7 +18416,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
     mostrarModal("⚠", "No fue posible eliminar", "Inténtalo nuevamente en unos momentos.");
+
+ 
+
+ 
 
  
 
@@ -9209,7 +18432,15 @@ async function eliminarVehiculo(idVehiculo) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9217,7 +18448,15 @@ function mostrarTerminos() {
 
  
 
+ 
+
+ 
+
   mostrarModal(
+
+ 
+
+ 
 
  
 
@@ -9225,7 +18464,15 @@ function mostrarTerminos() {
 
  
 
+ 
+
+ 
+
     "Términos de las alertas",
+
+ 
+
+ 
 
  
 
@@ -9233,11 +18480,23 @@ function mostrarTerminos() {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9245,7 +18504,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
   if (!firestoreOnSnapshot || !uidUsuario) return;
+
+ 
+
+ 
 
  
 
@@ -9253,11 +18520,23 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
     cancelarEscuchaNotificaciones();
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -9265,7 +18544,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
     firestoreCollection(db, "notificaciones"),
+
+ 
+
+ 
 
  
 
@@ -9273,7 +18560,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -9281,7 +18576,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
     consulta,
+
+ 
+
+ 
 
  
 
@@ -9289,7 +18592,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
       notificacionesActuales = resultado.docs
+
+ 
+
+ 
 
  
 
@@ -9297,11 +18608,23 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
         .sort((a, b) => obtenerFechaNotificacion(b) - obtenerFechaNotificacion(a));
 
  
 
+ 
+
+ 
+
       actualizarContadorNotificaciones();
+
+ 
+
+ 
 
  
 
@@ -9309,7 +18632,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
         renderizarNotificaciones();
+
+ 
+
+ 
 
  
 
@@ -9317,7 +18648,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
     },
+
+ 
+
+ 
 
  
 
@@ -9325,7 +18664,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
       console.error("No fue posible cargar las notificaciones:", error);
+
+ 
+
+ 
 
  
 
@@ -9333,7 +18680,15 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
       actualizarContadorNotificaciones();
+
+ 
+
+ 
 
  
 
@@ -9341,11 +18696,23 @@ function iniciarEscuchaNotificaciones(uidUsuario) {
 
  
 
+ 
+
+ 
+
   );
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9353,7 +18720,15 @@ function obtenerFechaNotificacion(notificacion) {
 
  
 
+ 
+
+ 
+
   const valor =
+
+ 
+
+ 
 
  
 
@@ -9361,7 +18736,15 @@ function obtenerFechaNotificacion(notificacion) {
 
  
 
+ 
+
+ 
+
     notificacion.creadoEn ||
+
+ 
+
+ 
 
  
 
@@ -9369,7 +18752,15 @@ function obtenerFechaNotificacion(notificacion) {
 
  
 
+ 
+
+ 
+
     "";
+
+ 
+
+ 
 
  
 
@@ -9377,11 +18768,23 @@ function obtenerFechaNotificacion(notificacion) {
 
  
 
+ 
+
+ 
+
     return valor.toDate().getTime();
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -9389,11 +18792,23 @@ function obtenerFechaNotificacion(notificacion) {
 
  
 
+ 
+
+ 
+
   return Number.isNaN(fecha) ? 0 : fecha;
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9401,7 +18816,15 @@ function actualizarContadorNotificaciones() {
 
  
 
+ 
+
+ 
+
   const contador = document.getElementById("notificationCounter") ||
+
+ 
+
+ 
 
  
 
@@ -9409,7 +18832,15 @@ function actualizarContadorNotificaciones() {
 
  
 
+ 
+
+ 
+
   if (!contador) return;
+
+ 
+
+ 
 
  
 
@@ -9417,7 +18848,15 @@ function actualizarContadorNotificaciones() {
 
  
 
+ 
+
+ 
+
   contador.textContent = String(noLeidas);
+
+ 
+
+ 
 
  
 
@@ -9425,7 +18864,15 @@ function actualizarContadorNotificaciones() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9433,7 +18880,15 @@ function abrirNotificaciones() {
 
  
 
+ 
+
+ 
+
   crearInterfazNotificaciones();
+
+ 
+
+ 
 
  
 
@@ -9441,7 +18896,15 @@ function abrirNotificaciones() {
 
  
 
+ 
+
+ 
+
   document.getElementById("notificacionesOverlay")?.classList.add("active");
+
+ 
+
+ 
 
  
 
@@ -9449,7 +18912,15 @@ function abrirNotificaciones() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9457,7 +18928,15 @@ function cerrarNotificaciones(event = null) {
 
  
 
+ 
+
+ 
+
   if (event && event.target.id !== "notificacionesOverlay") return;
+
+ 
+
+ 
 
  
 
@@ -9465,11 +18944,23 @@ function cerrarNotificaciones(event = null) {
 
  
 
+ 
+
+ 
+
   document.body.style.overflow = "";
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9477,7 +18968,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
   if (document.getElementById("notificacionesOverlay")) return;
+
+ 
+
+ 
 
  
 
@@ -9485,7 +18984,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
   const overlay = document.createElement("div");
+
+ 
+
+ 
 
  
 
@@ -9493,7 +19000,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
   overlay.className = "asClickCustomOverlay";
+
+ 
+
+ 
 
  
 
@@ -9501,7 +19016,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
   overlay.innerHTML = `
+
+ 
+
+ 
 
  
 
@@ -9509,7 +19032,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
       <button type="button" class="asClickCustomClose" onclick="cerrarNotificaciones()" aria-label="Cerrar">✕</button>
+
+ 
+
+ 
 
  
 
@@ -9517,7 +19048,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
         <div>
+
+ 
+
+ 
 
  
 
@@ -9525,11 +19064,23 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
           <div><h2 id="notificacionesTitulo">Notificaciones</h2><p>Avisos de tu cuenta y servicios.</p></div>
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -9537,7 +19088,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -9545,11 +19104,23 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
     </section>
 
  
 
+ 
+
+ 
+
   `;
+
+ 
+
+ 
 
  
 
@@ -9557,7 +19128,15 @@ function crearInterfazNotificaciones() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9565,7 +19144,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
   const lista = document.getElementById("listaNotificaciones");
+
+ 
+
+ 
 
  
 
@@ -9573,7 +19160,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
   if (!notificacionesActuales.length) {
+
+ 
+
+ 
 
  
 
@@ -9581,7 +19176,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
       <div class="asClickEmptyNotifications">
+
+ 
+
+ 
 
  
 
@@ -9589,7 +19192,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
         <b>No tienes notificaciones</b>
+
+ 
+
+ 
 
  
 
@@ -9597,7 +19208,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
       </div>
+
+ 
+
+ 
 
  
 
@@ -9605,11 +19224,23 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -9617,7 +19248,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
     const noLeida = item.leida !== true;
+
+ 
+
+ 
 
  
 
@@ -9625,7 +19264,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
       <article class="asClickNotificationItem ${noLeida ? "unread" : ""}">
+
+ 
+
+ 
 
  
 
@@ -9633,7 +19280,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
         <div class="asClickNotificationContent">
+
+ 
+
+ 
 
  
 
@@ -9641,7 +19296,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
           <p>${escaparHtml(item.mensaje || item.texto || "")}</p>
+
+ 
+
+ 
 
  
 
@@ -9649,7 +19312,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
         </div>
+
+ 
+
+ 
 
  
 
@@ -9657,7 +19328,15 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
       </article>
+
+ 
+
+ 
 
  
 
@@ -9665,11 +19344,23 @@ function renderizarNotificaciones() {
 
  
 
+ 
+
+ 
+
   }).join("");
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9677,7 +19368,15 @@ function obtenerIconoNotificacion(tipo) {
 
  
 
+ 
+
+ 
+
   const iconos = {
+
+ 
+
+ 
 
  
 
@@ -9685,7 +19384,15 @@ function obtenerIconoNotificacion(tipo) {
 
  
 
+ 
+
+ 
+
     membresia: "⭐",
+
+ 
+
+ 
 
  
 
@@ -9693,7 +19400,15 @@ function obtenerIconoNotificacion(tipo) {
 
  
 
+ 
+
+ 
+
     promocion: "🎁",
+
+ 
+
+ 
 
  
 
@@ -9701,7 +19416,15 @@ function obtenerIconoNotificacion(tipo) {
 
  
 
+ 
+
+ 
+
   };
+
+ 
+
+ 
 
  
 
@@ -9709,7 +19432,15 @@ function obtenerIconoNotificacion(tipo) {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9717,7 +19448,15 @@ function formatearFechaNotificacion(item) {
 
  
 
+ 
+
+ 
+
   const milisegundos = obtenerFechaNotificacion(item);
+
+ 
+
+ 
 
  
 
@@ -9725,7 +19464,15 @@ function formatearFechaNotificacion(item) {
 
  
 
+ 
+
+ 
+
   return new Date(milisegundos).toLocaleDateString("es-MX", {
+
+ 
+
+ 
 
  
 
@@ -9733,7 +19480,15 @@ function formatearFechaNotificacion(item) {
 
  
 
+ 
+
+ 
+
     month: "short",
+
+ 
+
+ 
 
  
 
@@ -9741,7 +19496,15 @@ function formatearFechaNotificacion(item) {
 
  
 
+ 
+
+ 
+
     hour: "2-digit",
+
+ 
+
+ 
 
  
 
@@ -9749,11 +19512,23 @@ function formatearFechaNotificacion(item) {
 
  
 
+ 
+
+ 
+
   });
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9761,11 +19536,23 @@ async function marcarNotificacionLeida(idNotificacion) {
 
  
 
+ 
+
+ 
+
   if (!idNotificacion || !firestoreUpdateDoc) return;
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -9773,7 +19560,15 @@ async function marcarNotificacionLeida(idNotificacion) {
 
  
 
+ 
+
+ 
+
       firestoreDoc(db, "notificaciones", idNotificacion),
+
+ 
+
+ 
 
  
 
@@ -9781,11 +19576,23 @@ async function marcarNotificacionLeida(idNotificacion) {
 
  
 
+ 
+
+ 
+
     );
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -9793,11 +19600,23 @@ async function marcarNotificacionLeida(idNotificacion) {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9805,7 +19624,15 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
   const pendientes = notificacionesActuales.filter(item => item.leida !== true);
+
+ 
+
+ 
 
  
 
@@ -9813,7 +19640,15 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -9821,7 +19656,15 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
       pendientes.map(item =>
+
+ 
+
+ 
 
  
 
@@ -9829,7 +19672,15 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
           firestoreDoc(db, "notificaciones", item.id),
+
+ 
+
+ 
 
  
 
@@ -9837,7 +19688,15 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
         )
+
+ 
+
+ 
 
  
 
@@ -9845,11 +19704,23 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
     );
 
  
 
+ 
+
+ 
+
   } catch (error) {
+
+ 
+
+ 
 
  
 
@@ -9857,11 +19728,23 @@ async function marcarTodasNotificacionesLeidas() {
 
  
 
+ 
+
+ 
+
   }
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -9869,7 +19752,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
   if (document.getElementById("asClickFuncionesNuevasStyles")) return;
+
+ 
+
+ 
 
  
 
@@ -9877,7 +19768,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
   estilos.id = "asClickFuncionesNuevasStyles";
+
+ 
+
+ 
 
  
 
@@ -9885,7 +19784,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickCustomOverlay{position:fixed;inset:0;background:rgba(3,24,48,.64);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
+
+ 
+
+ 
 
  
 
@@ -9893,7 +19800,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickCustomModal{position:relative;width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.28);font-family:inherit;color:#102f52}
+
+ 
+
+ 
 
  
 
@@ -9901,7 +19816,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickCustomIcon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#e9f8f0;font-size:28px}
+
+ 
+
+ 
 
  
 
@@ -9909,7 +19832,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickCustomIntro{text-align:center;color:#687d94;margin:0 0 20px}
+
+ 
+
+ 
 
  
 
@@ -9917,7 +19848,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickOption{display:flex;align-items:center;gap:12px;border:1px solid #d9e3ee;border-radius:10px;padding:14px;cursor:pointer}
+
+ 
+
+ 
 
  
 
@@ -9925,7 +19864,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickOption input{width:18px;height:18px}
+
+ 
+
+ 
 
  
 
@@ -9933,7 +19880,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickFuelNotice{margin-top:16px;padding:14px;border:1px solid #f0c56a;border-radius:10px;background:#fff8e8;color:#684b0c}
+
+ 
+
+ 
 
  
 
@@ -9941,7 +19896,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickFuelNotice label{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:600}
+
+ 
+
+ 
 
  
 
@@ -9949,7 +19912,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickCustomActions button{flex:1;border-radius:8px;padding:12px 14px;font-weight:700;cursor:pointer}
+
+ 
+
+ 
 
  
 
@@ -9957,7 +19928,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickSecondaryButton{border:1px solid #cad7e5;background:#fff;color:#173b63}
+
+ 
+
+ 
 
  
 
@@ -9965,7 +19944,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickNotificationHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:30px;margin-bottom:16px}
+
+ 
+
+ 
 
  
 
@@ -9973,7 +19960,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickNotificationBell{width:44px;height:44px;border-radius:12px;background:#eef5ff;display:grid;place-items:center;font-size:22px}
+
+ 
+
+ 
 
  
 
@@ -9981,7 +19976,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickNotificationList{display:grid;gap:9px;max-height:60vh;overflow:auto}
+
+ 
+
+ 
 
  
 
@@ -9989,7 +19992,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickNotificationItem.unread{border-left:4px solid #176ddc;background:#f5f9ff}
+
+ 
+
+ 
 
  
 
@@ -9997,7 +20008,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
     .asClickEmptyNotifications{text-align:center;padding:42px 18px;color:#71849a}.asClickEmptyNotifications span{display:block;font-size:38px;margin-bottom:10px}.asClickEmptyNotifications b{display:block;color:#173b63;margin-bottom:6px}
+
+ 
+
+ 
 
  
 
@@ -10005,7 +20024,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
   `;
+
+ 
+
+ 
 
  
 
@@ -10013,7 +20040,15 @@ function agregarEstilosFuncionesNuevas() {
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -10021,7 +20056,15 @@ function abrirMenuUsuario() {
 
  
 
+ 
+
+ 
+
   cambiarSeccion("perfil");
+
+ 
+
+ 
 
  
 
@@ -10029,7 +20072,15 @@ function abrirMenuUsuario() {
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -10037,7 +20088,15 @@ function abrirMenuUsuario() {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -10045,7 +20104,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
   const confirmar = confirm(
+
+ 
+
+ 
 
  
 
@@ -10053,7 +20120,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
   );
+
+ 
+
+ 
 
  
 
@@ -10061,7 +20136,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
   try {
+
+ 
+
+ 
 
  
 
@@ -10069,11 +20152,23 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
       throw new Error("Firebase Authentication no está disponible.");
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -10081,7 +20176,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
     window.location.replace(
+
+ 
+
+ 
 
  
 
@@ -10089,7 +20192,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -10097,7 +20208,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
     console.error(
+
+ 
+
+ 
 
  
 
@@ -10105,11 +20224,23 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
       error
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -10117,7 +20248,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
       "No fue posible cerrar la sesión. Inténtalo nuevamente."
+
+ 
+
+ 
 
  
 
@@ -10125,7 +20264,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -10133,7 +20280,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -10141,7 +20296,15 @@ async function cerrarSesion() {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -10149,7 +20312,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
   icono,
+
+ 
+
+ 
 
  
 
@@ -10157,7 +20328,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
   texto
+
+ 
+
+ 
 
  
 
@@ -10165,11 +20344,23 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
   const modalIcon =
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -10177,7 +20368,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -10185,7 +20384,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -10193,7 +20400,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -10201,7 +20416,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -10209,7 +20432,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -10217,7 +20448,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     document.getElementById(
+
+ 
+
+ 
 
  
 
@@ -10225,7 +20464,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     );
+
+ 
+
+ 
 
  
 
@@ -10233,11 +20480,23 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     modalIcon.textContent = icono;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -10245,11 +20504,23 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     modalTitle.textContent = titulo;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -10257,11 +20528,23 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
     modalText.textContent = texto;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -10269,7 +20552,15 @@ function mostrarModal(
 
  
 
+ 
+
+ 
+
 }
+
+ 
+
+ 
 
  
 
@@ -10277,7 +20568,15 @@ function cerrarModal(event = null) {
 
  
 
+ 
+
+ 
+
   if (
+
+ 
+
+ 
 
  
 
@@ -10285,7 +20584,15 @@ function cerrarModal(event = null) {
 
  
 
+ 
+
+ 
+
     event.target.id !== "modalOverlay"
+
+ 
+
+ 
 
  
 
@@ -10293,11 +20600,23 @@ function cerrarModal(event = null) {
 
  
 
+ 
+
+ 
+
     return;
 
  
 
+ 
+
+ 
+
   }
+
+ 
+
+ 
 
  
 
@@ -10305,7 +20624,15 @@ function cerrarModal(event = null) {
 
  
 
+ 
+
+ 
+
     .getElementById("modalOverlay")
+
+ 
+
+ 
 
  
 
@@ -10313,11 +20640,23 @@ function cerrarModal(event = null) {
 
  
 
+ 
+
+ 
+
 }
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -10325,7 +20664,15 @@ function cerrarModal(event = null) {
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -10333,7 +20680,15 @@ document.addEventListener(
 
  
 
+ 
+
+ 
+
   "keydown",
+
+ 
+
+ 
 
  
 
@@ -10341,11 +20696,23 @@ document.addEventListener(
 
  
 
+ 
+
+ 
+
     if (event.key === "Escape") {
 
  
 
+ 
+
+ 
+
       cerrarMenuMovil();
+
+ 
+
+ 
 
  
 
@@ -10353,7 +20720,15 @@ document.addEventListener(
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -10361,7 +20736,15 @@ document.addEventListener(
 
  
 
+ 
+
+ 
+
 );
+
+ 
+
+ 
 
  
 
@@ -10369,7 +20752,15 @@ window.addEventListener(
 
  
 
+ 
+
+ 
+
   "resize",
+
+ 
+
+ 
 
  
 
@@ -10377,7 +20768,15 @@ window.addEventListener(
 
  
 
+ 
+
+ 
+
     if (window.innerWidth > 760) {
+
+ 
+
+ 
 
  
 
@@ -10385,7 +20784,15 @@ window.addEventListener(
 
  
 
+ 
+
+ 
+
     }
+
+ 
+
+ 
 
  
 
@@ -10393,11 +20800,23 @@ window.addEventListener(
 
  
 
+ 
+
+ 
+
 );
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -10405,7 +20824,15 @@ window.addEventListener(
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -10413,7 +20840,15 @@ window.cambiarSeccion =
 
  
 
+ 
+
+ 
+
   cambiarSeccion;
+
+ 
+
+ 
 
  
 
@@ -10421,7 +20856,15 @@ window.abrirMenuMovil =
 
  
 
+ 
+
+ 
+
   abrirMenuMovil;
+
+ 
+
+ 
 
  
 
@@ -10429,7 +20872,15 @@ window.cerrarMenuMovil =
 
  
 
+ 
+
+ 
+
   cerrarMenuMovil;
+
+ 
+
+ 
 
  
 
@@ -10437,7 +20888,15 @@ window.solicitarServicio =
 
  
 
+ 
+
+ 
+
   solicitarServicio;
+
+ 
+
+ 
 
  
 
@@ -10445,7 +20904,15 @@ window.activarAlerta =
 
  
 
+ 
+
+ 
+
   activarAlerta;
+
+ 
+
+ 
 
  
 
@@ -10453,7 +20920,15 @@ window.hablarAsesor =
 
  
 
+ 
+
+ 
+
   hablarAsesor;
+
+ 
+
+ 
 
  
 
@@ -10461,7 +20936,15 @@ window.verDetalle =
 
  
 
+ 
+
+ 
+
   verDetalle;
+
+ 
+
+ 
 
  
 
@@ -10469,7 +20952,15 @@ window.verMembresia =
 
  
 
+ 
+
+ 
+
   verMembresia;
+
+ 
+
+ 
 
  
 
@@ -10477,7 +20968,15 @@ window.agregarVehiculo =
 
  
 
+ 
+
+ 
+
   agregarVehiculo;
+
+ 
+
+ 
 
  
 
@@ -10485,7 +20984,15 @@ window.cerrarModalVehiculo = cerrarModalVehiculo;
 
  
 
+ 
+
+ 
+
 window.guardarNuevoVehiculo = guardarNuevoVehiculo;
+
+ 
+
+ 
 
  
 
@@ -10493,7 +21000,15 @@ window.establecerVehiculoPrincipal = establecerVehiculoPrincipal;
 
  
 
+ 
+
+ 
+
 window.eliminarVehiculo = eliminarVehiculo;
+
+ 
+
+ 
 
  
 
@@ -10501,7 +21016,15 @@ window.mostrarTerminos =
 
  
 
+ 
+
+ 
+
   mostrarTerminos;
+
+ 
+
+ 
 
  
 
@@ -10509,7 +21032,15 @@ window.abrirNotificaciones =
 
  
 
+ 
+
+ 
+
   abrirNotificaciones;
+
+ 
+
+ 
 
  
 
@@ -10517,7 +21048,15 @@ window.abrirMenuUsuario =
 
  
 
+ 
+
+ 
+
   abrirMenuUsuario;
+
+ 
+
+ 
 
  
 
@@ -10525,7 +21064,15 @@ window.cerrarSesion =
 
  
 
+ 
+
+ 
+
   cerrarSesion;
+
+ 
+
+ 
 
  
 
@@ -10533,7 +21080,15 @@ window.cerrarModal =
 
  
 
+ 
+
+ 
+
   cerrarModal;
+
+ 
+
+ 
 
  
 
@@ -10541,7 +21096,15 @@ window.filtrarHistorial =
 
  
 
+ 
+
+ 
+
   filtrarHistorial;
+
+ 
+
+ 
 
  
 
@@ -10549,7 +21112,15 @@ window.abrirAuxilioVial = abrirAuxilioVial;
 
  
 
+ 
+
+ 
+
 window.seleccionarTipoAuxilioVial = seleccionarTipoAuxilioVial;
+
+ 
+
+ 
 
  
 
@@ -10557,7 +21128,15 @@ window.confirmarAuxilioVial = confirmarAuxilioVial;
 
  
 
+ 
+
+ 
+
 window.cerrarAuxilioVial = cerrarAuxilioVial;
+
+ 
+
+ 
 
  
 
@@ -10565,7 +21144,15 @@ window.cerrarNotificaciones = cerrarNotificaciones;
 
  
 
+ 
+
+ 
+
 window.marcarNotificacionLeida = marcarNotificacionLeida;
+
+ 
+
+ 
 
  
 
@@ -10573,7 +21160,15 @@ window.marcarTodasNotificacionesLeidas = marcarTodasNotificacionesLeidas;
 
  
 
+ 
+
+ 
+
 window.mostrarModal = mostrarModal;
+
+ 
+
+ 
 
  
 
@@ -10581,7 +21176,15 @@ window.abrirCotizacionGrua = abrirCotizacionGrua;
 
  
 
+ 
+
+ 
+
 window.cerrarCotizacionGrua = cerrarCotizacionGrua;
+
+ 
+
+ 
 
  
 
@@ -10589,7 +21192,15 @@ window.actualizarFormularioGrua = actualizarFormularioGrua;
 
  
 
+ 
+
+ 
+
 window.enviarSolicitudCotizacionGrua = enviarSolicitudCotizacionGrua;
+
+ 
+
+ 
 
  
 
@@ -10597,7 +21208,15 @@ window.abrirCotizacionesGruaExistentes = abrirCotizacionesGruaExistentes;
 
  
 
+ 
+
+ 
+
 window.autorizarCotizacionGrua = autorizarCotizacionGrua;
+
+ 
+
+ 
 
  
 
@@ -10605,7 +21224,15 @@ iniciarFirebase();
 
  
 
+ 
+
+ 
+
 /* =========================================
+
+ 
+
+ 
 
  
 
@@ -10613,7 +21240,15 @@ iniciarFirebase();
 
  
 
+ 
+
+ 
+
 ========================================= */
+
+ 
+
+ 
 
  
 
@@ -10621,7 +21256,15 @@ document.addEventListener("change", event => {
 
  
 
+ 
+
+ 
+
   if (event.target?.name !== "nuevoVehiculoCobertura") return;
+
+ 
+
+ 
 
  
 
@@ -10629,7 +21272,15 @@ document.addEventListener("change", event => {
 
  
 
+ 
+
+ 
+
   const avisoSinMembresia = document.getElementById("vehicleNoMembershipNotice");
+
+ 
+
+ 
 
  
 
@@ -10637,11 +21288,23 @@ document.addEventListener("change", event => {
 
  
 
+ 
+
+ 
+
   if (avisoSinMembresia) avisoSinMembresia.hidden = !sinMembresia;
 
  
 
+ 
+
+ 
+
   if (avisoAutorizacion) avisoAutorizacion.hidden = sinMembresia;
+
+ 
+
+ 
 
  
 
