@@ -4268,6 +4268,26 @@ async function enviarSolicitudCotizacionGrua(event) {
 
  
 
+  const tipoBloqueoGrua = "grua";
+  if (solicitudesServicioEnProceso.has(tipoBloqueoGrua)) {
+    mostrarBloqueoSolicitudDuplicada("Grúa");
+    return;
+  }
+
+  solicitudesServicioEnProceso.add(tipoBloqueoGrua);
+  try {
+    if (await existeSolicitudActivaMismoProveedor("Grúa")) {
+      solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
+      mostrarBloqueoSolicitudDuplicada("Grúa");
+      return;
+    }
+  } catch (error) {
+    solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
+    console.error("No fue posible validar solicitudes activas de grúa:", error);
+    if (errorBox) errorBox.textContent = "No fue posible validar tu solicitud. Inténtalo nuevamente.";
+    return;
+  }
+
   if (boton) boton.disabled = true;
 
  
@@ -4307,6 +4327,8 @@ async function enviarSolicitudCotizacionGrua(event) {
  
 
     });
+
+    solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
 
  
 
@@ -4352,6 +4374,7 @@ async function enviarSolicitudCotizacionGrua(event) {
 
   } finally {
 
+    solicitudesServicioEnProceso.delete(tipoBloqueoGrua);
  
 
     if (boton) boton.disabled = false;
@@ -5020,6 +5043,60 @@ async function autorizarCotizacionGrua(solicitudId, proveedorUid) {
 
  
 
+// Bloqueo de solicitudes duplicadas por tipo de proveedor.
+// No impide solicitar un servicio diferente al que ya está activo.
+const solicitudesServicioEnProceso = new Set();
+
+function normalizarTipoProveedorCliente(servicio) {
+  const tipo = String(servicio || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/_/g, " " );
+
+  const equivalencias = {
+    ajustador: "ajustador",
+    abogado: "abogado",
+    "auxilio vial": "auxilio_vial",
+    grua: "grua"
+  };
+
+  return equivalencias[tipo] || tipo.replace(/\s+/g, "_");
+}
+
+async function existeSolicitudActivaMismoProveedor(servicio) {
+  if (!usuarioActual || !db) return false;
+
+  const tipoProveedor = normalizarTipoProveedorCliente(servicio);
+  const consulta = firestoreQuery(
+    firestoreCollection(db, "solicitudes"),
+    firestoreWhere("uidCliente", "==", usuarioActual.uid)
+  );
+  const resultado = await firestoreGetDocs(consulta);
+
+  const estadosCerrados = new Set([
+    "finalizado", "finalizada", "cancelado", "cancelada"
+  ]);
+
+  return resultado.docs.some(documento => {
+    const datos = documento.data() || {};
+    const estado = String(datos.estado || "").trim().toLowerCase();
+    const tipo = normalizarTipoProveedorCliente(
+      datos.tipoServicio || datos.servicio?.tipo || datos.servicio?.nombre || ""
+    );
+    return tipo === tipoProveedor && !estadosCerrados.has(estado);
+  });
+}
+
+function mostrarBloqueoSolicitudDuplicada(servicio) {
+  mostrarModal(
+    "⚠",
+    "Servicio ya solicitado",
+    `Ya tienes un servicio de ${servicio} activo. Debes finalizarlo o cancelarlo antes de solicitar otro del mismo tipo.`
+  );
+}
+
 /* =========================================
 
  
@@ -5064,6 +5141,27 @@ async function solicitarServicio(servicio, detalleServicio = "") {
 
  
 
+  }
+
+  const tipoBloqueo = normalizarTipoProveedorCliente(servicio);
+  if (solicitudesServicioEnProceso.has(tipoBloqueo)) {
+    mostrarBloqueoSolicitudDuplicada(servicio);
+    return;
+  }
+
+  solicitudesServicioEnProceso.add(tipoBloqueo);
+
+  try {
+    if (await existeSolicitudActivaMismoProveedor(servicio)) {
+      solicitudesServicioEnProceso.delete(tipoBloqueo);
+      mostrarBloqueoSolicitudDuplicada(servicio);
+      return;
+    }
+  } catch (error) {
+    solicitudesServicioEnProceso.delete(tipoBloqueo);
+    console.error("No fue posible validar solicitudes activas:", error);
+    mostrarModal("⚠", "No fue posible validar tu solicitud", "Inténtalo nuevamente.");
+    return;
   }
 
  
@@ -5121,6 +5219,8 @@ async function solicitarServicio(servicio, detalleServicio = "") {
  
 
   );
+
+  solicitudesServicioEnProceso.delete(tipoBloqueo);
 
  
 
