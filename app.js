@@ -7235,119 +7235,545 @@ async function activarAlerta(tipo) {
 
  
 
-  const ubicacion =
+  try {
 
  
 
-    await obtenerUbicacion();
+    const ubicacion = await obtenerUbicacion();
 
  
 
-  const mensaje = [
+    const folio = generarFolioEmergencia();
 
  
 
-    `*🚨 ALERTA AS CLICK - ${tipo.toUpperCase()}*`,
+    const nombrePublico = String(
 
  
 
-    "",
+      perfilActual.nombre || "Miembro"
 
  
 
-    "*MIEMBRO ACTIVO*",
+    )
 
  
 
-    `Membresía: ${perfilActual.numeroMiembro || "No registrada"}`,
+      .trim()
 
  
 
-    `Nombre: ${perfilActual.nombre || "No registrado"}`,
+      .split(/\s+/)[0];
 
  
 
-    `Teléfono: ${perfilActual.telefono || "No registrado"}`,
+    const serieCompleta = String(
 
  
 
-    "",
+      perfilActual.serie || ""
 
  
 
-    "*VEHÍCULO*",
+    ).trim();
 
  
 
-    `Marca: ${perfilActual.marca || "No registrada"}`,
+    const seriePublica = serieCompleta
 
  
 
-    `Submarca: ${perfilActual.subMarca || "No registrada"}`,
+      ? serieCompleta.slice(-6)
 
  
 
-    `Color: ${perfilActual.color || "No registrado"}`,
+      : "No registrada";
 
  
 
-    `Placas: ${perfilActual.placas || "No registradas"}`,
+    const referenciaAlerta = await firestoreAddDoc(
 
  
 
-    `Serie: ${perfilActual.serie || "No registrada"}`,
+      firestoreCollection(db, "alertasEmergencia"),
 
  
 
-    "",
+      {
 
  
 
-    `Ubicación actual: ${ubicacion}`,
+        folio,
 
  
 
-    "",
+        tipo,
 
  
 
-    "⚠ Esta alerta fue enviada desde el botón de emergencia de AS CLICK."
+        estado: "en_seguimiento",
 
  
 
-  ].join("\n");
+        usuarioId: usuarioActual?.uid || "",
 
  
 
-  const url =
+        uid: usuarioActual?.uid || "",
 
  
 
-    `https://wa.me/${TELEFONO_EMERGENCIAS}` +
+        numeroMembresia: perfilActual.numeroMiembro || "",
 
  
 
-    `?text=${encodeURIComponent(mensaje)}`;
+        cliente: {
 
  
 
-  window.open(
+          nombre: nombrePublico
 
  
 
-    url,
+        },
 
  
 
-    "_blank",
+        vehiculo: {
 
  
 
-    "noopener,noreferrer"
+          marca: perfilActual.marca || "",
 
  
 
-  );
+          subMarca: perfilActual.subMarca || "",
+
+ 
+
+          color: perfilActual.color || "",
+
+ 
+
+          placas: perfilActual.placas || "",
+
+ 
+
+          serie: seriePublica
+
+ 
+
+        },
+
+ 
+
+        ubicacionActual: ubicacion,
+
+ 
+
+        ubicacionInicial: ubicacion,
+
+ 
+
+        creadoEn: firestoreServerTimestamp(),
+
+ 
+
+        fechaCreacion: new Date().toISOString(),
+
+ 
+
+        ultimaActualizacion: new Date().toISOString(),
+
+ 
+
+        actualizaciones: []
+
+ 
+
+      }
+
+ 
+
+    );
+
+ 
+
+    await firestoreSetDoc(
+
+ 
+
+      firestoreDoc(
+
+ 
+
+        db,
+
+ 
+
+        "alertasEmergencia",
+
+ 
+
+        referenciaAlerta.id,
+
+ 
+
+        "privado",
+
+ 
+
+        "datos"
+
+ 
+
+      ),
+
+ 
+
+      {
+
+ 
+
+        cliente: {
+
+ 
+
+          nombre: perfilActual.nombre || "",
+
+ 
+
+          telefono: perfilActual.telefono || "",
+
+ 
+
+          correo: perfilActual.correo || ""
+
+ 
+
+        },
+
+ 
+
+        vehiculo: {
+
+ 
+
+          serie: perfilActual.serie || ""
+
+ 
+
+        },
+
+ 
+
+        usuarioId: usuarioActual?.uid || "",
+
+ 
+
+        uid: usuarioActual?.uid || "",
+
+ 
+
+        creadoEn: firestoreServerTimestamp(),
+
+ 
+
+        actualizadoEn: firestoreServerTimestamp()
+
+ 
+
+      }
+
+ 
+
+    );
+
+ 
+
+    const enlaceSeguimiento = generarEnlaceSeguimiento(referenciaAlerta.id);
+
+ 
+
+    await firestoreUpdateDoc(
+
+ 
+
+      firestoreDoc(db, "alertasEmergencia", referenciaAlerta.id),
+
+ 
+
+      {
+
+ 
+
+        idAlerta: referenciaAlerta.id,
+
+ 
+
+        enlaceSeguimiento,
+
+ 
+
+        actualizadoEn: firestoreServerTimestamp()
+
+ 
+
+      }
+
+ 
+
+    );
+
+ 
+
+    const ubicacionPublica =
+
+ 
+
+      ubicacion?.enlaceGoogleMaps ||
+
+ 
+
+      ubicacion?.mensaje ||
+
+ 
+
+      "Ubicación no disponible";
+
+ 
+
+    const mensaje = [
+
+ 
+
+      `*🚨 ALERTA AS CLICK - ${tipo.toUpperCase()}*`,
+
+ 
+
+      "",
+
+ 
+
+      `*FOLIO: ${folio}*`,
+
+ 
+
+      "Estado: EN SEGUIMIENTO",
+
+ 
+
+      "",
+
+ 
+
+      "*MIEMBRO ACTIVO*",
+
+ 
+
+      `Membresía: ${perfilActual.numeroMiembro || "No registrada"}`,
+
+ 
+
+      `Nombre: ${nombrePublico}`,
+
+ 
+
+      "",
+
+ 
+
+      "*VEHÍCULO*",
+
+ 
+
+      `Marca: ${perfilActual.marca || "No registrada"}`,
+
+ 
+
+      `Submarca: ${perfilActual.subMarca || "No registrada"}`,
+
+ 
+
+      `Color: ${perfilActual.color || "No registrado"}`,
+
+ 
+
+      `Placas: ${perfilActual.placas || "No registradas"}`,
+
+ 
+
+      `Serie: ${seriePublica}`,
+
+ 
+
+      "",
+
+ 
+
+      `Ubicación actual: ${ubicacionPublica}`,
+
+ 
+
+      "",
+
+ 
+
+      "*SEGUIMIENTO DEL CASO*",
+
+ 
+
+      enlaceSeguimiento,
+
+ 
+
+      "",
+
+ 
+
+      "Desde este enlace se podrán registrar actualizaciones como:",
+
+ 
+
+      "• Voy para allá",
+
+ 
+
+      "• Llegó la policía",
+
+ 
+
+      "• Cliente está bien",
+
+ 
+
+      "• Vehículo localizado",
+
+ 
+
+      "• Vehículo recuperado",
+
+ 
+
+      "",
+
+ 
+
+      "⚠ Esta alerta fue enviada desde el botón de emergencia de AS CLICK."
+
+ 
+
+    ].join("\n");
+
+ 
+
+    const url =
+
+ 
+
+      `https://wa.me/${TELEFONO_EMERGENCIAS}` +
+
+ 
+
+      `?text=${encodeURIComponent(mensaje)}`;
+
+ 
+
+    window.location.href = url;
+
+ 
+
+  } catch (error) {
+
+ 
+
+    console.error("No fue posible activar la alerta:", error);
+
+ 
+
+    mostrarModal(
+
+ 
+
+      "⚠",
+
+ 
+
+      "No fue posible activar la alerta",
+
+ 
+
+      "Revisa tu conexión, permite la ubicación e inténtalo nuevamente."
+
+ 
+
+    );
+
+ 
+
+  }
+
+ 
+
+}
+
+ 
+
+ 
+
+function generarFolioEmergencia() {
+
+ 
+
+  const fecha = new Date();
+
+ 
+
+  const anio = fecha.getFullYear().toString().slice(-2);
+
+ 
+
+  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+
+ 
+
+  const dia = String(fecha.getDate()).padStart(2, "0");
+
+ 
+
+  const hora = String(fecha.getHours()).padStart(2, "0");
+
+ 
+
+  const minuto = String(fecha.getMinutes()).padStart(2, "0");
+
+ 
+
+  const aleatorio = Math.floor(100 + Math.random() * 900);
+
+ 
+
+  return `ASC-EM-${anio}${mes}${dia}-${hora}${minuto}-${aleatorio}`;
+
+ 
+
+}
+
+ 
+
+function generarEnlaceSeguimiento(idAlerta) {
+
+ 
+
+  const rutaActual = window.location.pathname;
+
+ 
+
+  const carpetaBase = rutaActual.substring(0, rutaActual.lastIndexOf("/") + 1);
+
+ 
+
+  return `${window.location.origin}${carpetaBase}seguimiento.html?id=${encodeURIComponent(idAlerta)}`;
 
  
 
