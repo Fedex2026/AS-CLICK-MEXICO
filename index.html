@@ -37,6 +37,7 @@
     @media(max-width:700px){.vehiclesPage{padding:18px}.savedVehicleCard{grid-template-columns:60px 1fr}.savedVehicleActions{grid-column:1/-1;align-items:stretch}.vehicleFormGrid{grid-template-columns:1fr}.vehicleForm .fullWidth{grid-column:auto}}
 
     /* AUTOCOMPLETADO GPS - SOLO DESTINO DE GRÚA */
+
     .gruaDestinoSugerencia{display:block;width:100%;border:0;border-bottom:1px solid #edf1f6;background:#fff;padding:11px 12px;text-align:left;color:#243b53;font:inherit;line-height:1.35;cursor:pointer}.gruaDestinoSugerencia:last-child{border-bottom:0}.gruaDestinoSugerencia:hover,.gruaDestinoSugerencia:focus{background:#f5f9ff;outline:none}
 
     /* SELECTOR DE AUXILIO VIAL */
@@ -208,6 +209,8 @@
     .legalPage{padding:28px;max-width:1100px;margin:0 auto}.legalIntro{background:#fff;border:1px solid #dce5f0;border-radius:14px;padding:22px;margin:18px 0;line-height:1.6;color:#536980}.legalIntro h2{margin-top:0;color:#092b52}.legalDocuments{display:grid;gap:14px}.legalDocument{background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:0 20px}.legalDocument summary{cursor:pointer;padding:18px 0;font-weight:800;color:#092b52}.legalDocumentContent{padding:0 0 20px;color:#536980;line-height:1.65}.legalDocumentContent h3{color:#092b52;margin-top:20px}.legalFooter{padding:24px 18px 100px;text-align:center;color:#62758c;font-size:13px}.legalFooter button{border:0;background:transparent;color:#1265d6;font-weight:700;cursor:pointer;margin:4px 8px}.serviceLegalNotice{margin-top:16px;padding:12px 14px;border-radius:10px;background:#f5f9ff;border:1px solid #d8e5f5;color:#536980;font-size:13px;line-height:1.5}@media(max-width:700px){.legalPage{padding:18px}}
 
   </style>
+
+<link rel="stylesheet" href="alarma.css" />
 
 </head>
 
@@ -1092,6 +1095,16 @@
           </div>
 
         </section>
+
+        <section id="ascVoiceAlarm" hidden aria-labelledby="ascAlarmTitle">
+
+  <div class="ascAlarmIntro"><span class="ascAlarmIcon" aria-hidden="true">🚨</span><div><h2 id="ascAlarmTitle">ALARMA VEHICULAR DE VOZ</h2><p>Activa la alerta sonora de tu vehículo.</p><small id="ascAlarmConnection">Sin conexión confirmada</small></div></div>
+
+  <div class="ascAlarmControls"><p>Estado actual: <strong id="ascAlarmState">Desconocido</strong></p><div class="ascAlarmButtons"><button type="button" id="ascAlarmOn">Activar alarma de voz</button><button type="button" id="ascAlarmOff">Desactivar con PIN</button></div><small id="ascAlarmMessage" role="status">PRUEBA LOCAL · ASC000001</small></div>
+
+  <dialog id="ascAlarmDialog"><form id="ascAlarmForm"><h2>Desactivar alarma</h2><label for="ascAlarmPin">PIN de seguridad (6 dígitos)</label><input id="ascAlarmPin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off"><div class="ascAlarmButtons"><button type="submit">Confirmar</button><button type="button" id="ascAlarmCancel">Cancelar</button></div></form></dialog>
+
+</section>
 
         <!-- PARTE INFERIOR -->
 
@@ -2706,11 +2719,17 @@
               <span>Destino</span>
 
               <div id="gruaDestinoAutocomplete" style="position:relative;">
+
                 <div style="display:flex;gap:8px;align-items:stretch;">
+
                   <input id="gruaDestino" type="text" maxlength="220" required placeholder="Escribe dirección, taller, corralón o destino final" autocomplete="off" style="flex:1;min-width:0;">
+
                   <button id="gruaDestinoGpsBtn" type="button" title="Usar mi ubicación actual como destino" style="border:1px solid #cbd7e5;background:#fff;border-radius:8px;padding:0 12px;cursor:pointer;font-size:18px;">📍</button>
+
                 </div>
+
                 <div id="gruaDestinoSugerencias" hidden style="position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:5000;background:#fff;border:1px solid #cbd7e5;border-radius:10px;box-shadow:0 12px 28px rgba(5,43,92,.16);overflow:hidden;"></div>
+
               </div>
 
             </label>
@@ -2848,5 +2867,7 @@
   </div>
 
   <script src="./app.js" defer></script>
+
+<script defer src="alarma.js"></script>
 
 </body>
