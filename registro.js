@@ -371,7 +371,7 @@ registerForm?.addEventListener(
 
       mostrarMensaje(
         datos.tieneMembresia
-          ? "Cuenta creada correctamente. Tu membresía quedó vinculada."
+          ? "Cuenta creada correctamente. Tu membresía quedó vinculada y está pendiente de autorización por AS CLICK."
           : "Cuenta creada correctamente como cliente sin membresía.",
         "success"
       );
@@ -569,9 +569,9 @@ function normalizarEstadoMembresia(valor) {
   const equivalencias = {
     activo: "activa",
     active: "activa",
-    asignada: "activa",
-    asignado: "activa",
-    disponible: "activa",
+    asignada: "pendiente_activacion",
+    asignado: "pendiente_activacion",
+    disponible: "pendiente_activacion",
     vigente: "activa",
     cancelado: "cancelada",
     vencido: "vencida"
@@ -583,7 +583,7 @@ function normalizarEstadoMembresia(valor) {
 function validarDisponibilidadMembresia(membresia, uidUsuario) {
   const uidVinculado = membresia.uidUsuario || "";
   const estado = normalizarEstadoMembresia(
-    membresia.estadoMembresia || membresia.estado || "activa"
+    membresia.estadoMembresia || membresia.estado || "pendiente_activacion"
   );
 
   if (uidVinculado && uidVinculado !== uidUsuario) {
@@ -644,9 +644,8 @@ async function registrarClienteConMembresia(
       const membresia = membresiaSnap.data();
       validarDisponibilidadMembresia(membresia, usuario.uid);
 
-      const estadoMembresia = normalizarEstadoMembresia(
-        membresia.estadoMembresia || membresia.estado || "activa"
-      );
+      // La activación y la vigencia corresponden exclusivamente al administrador.
+      const estadoMembresia = "pendiente_activacion";
 
       const perfilUsuario = construirPerfilUsuario(
         usuario,
@@ -659,12 +658,9 @@ async function registrarClienteConMembresia(
             membresia.tipoMembresia ||
             membresia.plan ||
             datos.tipoCliente,
-          vigencia:
-            membresia.vigencia ||
-            membresia.finVigencia ||
-            "",
-          tarifa: "preferencial",
-          puedeUsarAlertas: estadoMembresia === "activa"
+          vigencia: "",
+          tarifa: "publico_general",
+          puedeUsarAlertas: false
         }
       );
 
@@ -680,7 +676,8 @@ async function registrarClienteConMembresia(
           telefonoRegistro: datos.telefono,
           estado: "asignada",
           estadoMembresia,
-          puedeUsarAlertas: estadoMembresia === "activa",
+          puedeUsarAlertas: false,
+          tipoCliente: datos.tipoCliente,
           fechaVinculacion: serverTimestamp(),
           marcaRegistro: datos.marca,
           subMarcaRegistro: datos.subMarca,
