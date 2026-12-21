@@ -26,6 +26,8 @@ const state = {
 
 };
 
+let cancelacionEnCurso=false;
+
 const $ = id => document.getElementById(id);
 
 const setText = (id,value) => { const el=$(id); if(el) el.textContent=value ?? ""; };
@@ -304,7 +306,21 @@ function renderStatus(){
 
   };
 
-  const value=map[status] || [status.replace(/_/g," ").toUpperCase(),"Seguimiento actualizado."];
+  const cancelacionPendiente=state.request?.cancelacionSolicitada===true &&
+
+    !["finalizado","finalizada","terminado","completado","cancelado","cancelada"].includes(status);
+
+  const value=cancelacionPendiente
+
+    ? ["CANCELACIÓN SOLICITADA","Cabina recibió tu solicitud. Espera la confirmación."]
+
+    : map[status] || [status.replace(/_/g," ").toUpperCase(),"Seguimiento actualizado."];
+
+  const cancelButton=$("cancelServiceButton");
+
+  if(cancelButton) cancelButton.disabled=cancelacionPendiente || cancelacionEnCurso ||
+
+    ["finalizado","finalizada","terminado","completado","cancelado","cancelada"].includes(status);
 
   setText("currentStatus",value[0]); setText("currentStatusText",value[1]);
 
@@ -660,23 +676,65 @@ async function confirmArrival(){
 
 }
 
-function cancelService(){
+async function cancelService(){
 
   const status=getCurrentState();
 
-  if(["finalizado","cancelado","cancelada"].includes(status)){alert("Este servicio ya no puede cancelarse.");return;}
+  if(cancelacionEnCurso || state.request?.cancelacionSolicitada===true) return;
+
+  if(["finalizado","finalizada","terminado","completado","cancelado","cancelada"].includes(status)){
+
+    alert("Este servicio ya no puede cancelarse.");return;
+
+  }
+
+  if(!state.requestId){alert("Todavía no se ha cargado la solicitud. Inténtalo nuevamente.");return;}
 
   if(!confirm("¿Deseas solicitar la cancelación del servicio?\n\nIMPORTANTE: Después de 15 minutos de haber solicitado el servicio se cobrará el 50% del costo.")) return;
 
   const message=["*SOLICITUD DE CANCELACIÓN AS CLICK*","","⚠ Después de 15 minutos de haber solicitado el servicio se cobrará el 50% del costo.","",`Folio: ${state.folio}`,`Servicio: ${getServiceName(state.request||state.service)}`,`Estado actual: ${$("currentStatus")?.textContent||status}`,"","Solicito la cancelación de este servicio."].join("\n");
 
-  window.open(`https://wa.me/${TELEFONO_CABINA}?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
+  cancelacionEnCurso=true;
 
-  const payload={cancelacionSolicitada:true,fechaSolicitudCancelacion:serverTimestamp()};
+  const boton=$("cancelServiceButton"); if(boton) boton.disabled=true;
 
-  if(state.serviceId) updateDoc(doc(db,"servicios",state.serviceId),payload).catch(console.warn);
+  // Reservamos la ventana durante el gesto del usuario para evitar el bloqueo de ventanas emergentes.
 
-  if(state.requestId) updateDoc(doc(db,"solicitudes",state.requestId),payload).catch(console.warn);
+  const ventana=window.open("about:blank","_blank");
+
+  if(ventana) ventana.opener=null;
+
+  try {
+
+    await updateDoc(doc(db,"solicitudes",state.requestId),{
+
+      cancelacionSolicitada:true,fechaSolicitudCancelacion:serverTimestamp()
+
+    });
+
+    const url=`https://wa.me/${TELEFONO_CABINA}?text=${encodeURIComponent(message)}`;
+
+    if(ventana && !ventana.closed) ventana.location.replace(url);
+
+    else window.location.assign(url);
+
+    alert("Solicitud de cancelación registrada. Cabina deberá confirmarla.");
+
+  }catch(error){
+
+    if(ventana&&!ventana.closed) ventana.close();
+
+    console.error("Error registrando cancelación:",error);
+
+    alert("No se pudo registrar la cancelación: "+(error?.message||"Revisa tu conexión."));
+
+  }finally{
+
+    cancelacionEnCurso=false;
+
+    renderStatus();
+
+  }
 
 }
 
