@@ -6720,6 +6720,76 @@ function mecanicaMensajeCliente(mensaje) {
 
 }
 
+// Selección múltiple de servicios sin modificar el index.html existente.
+
+function mecanicaInstalarServiciosMultiples() {
+
+  const select=mecanicaEl("mecanicaServicio");
+
+  if(!select || select.tagName!=="SELECT") return;
+
+  const opciones=Array.from(select.options).filter(o=>o.value);
+
+  const campo=document.createElement("fieldset");
+
+  campo.id="mecanicaServicio";
+
+  campo.style.cssText="min-width:0;margin:0;padding:10px 12px;border:1px solid #cbd7e5;border-radius:8px";
+
+  const leyenda=document.createElement("legend");
+
+  leyenda.textContent="Servicios";
+
+  leyenda.style.cssText="color:#536980;font-weight:600;font-size:14px;padding:0 4px";
+
+  campo.append(leyenda);
+
+  opciones.forEach(opcion=>{
+
+    const etiqueta=document.createElement("label");
+
+    etiqueta.style.cssText="display:flex;flex-direction:row;align-items:center;gap:8px;padding:5px 0;cursor:pointer";
+
+    const casilla=document.createElement("input");
+
+    casilla.type="checkbox";casilla.name="mecanicaServicios";casilla.value=opcion.value;
+
+    casilla.dataset.nombre=opcion.textContent;
+
+    casilla.style.cssText="width:auto;min-width:16px;padding:0;accent-color:#1f6fe5";
+
+    casilla.checked=opcion.selected;
+
+    const texto=document.createElement("span");texto.textContent=opcion.textContent;
+
+    etiqueta.append(casilla,texto);campo.append(etiqueta);
+
+  });
+
+  const nota=document.createElement("small");
+
+  nota.textContent="Un servicio: 1 hora. Dos o más: 2 horas. Cabina confirma cobertura y trabajos adicionales.";
+
+  nota.style.cssText="display:block;color:#536980;font-size:12px;line-height:1.5;margin-top:8px";
+
+  campo.append(nota);
+
+  const etiquetaAnterior=select.closest("label");
+
+  if(etiquetaAnterior) etiquetaAnterior.replaceWith(campo);
+
+  else select.replaceWith(campo);
+
+}
+
+function mecanicaServiciosSeleccionados() {
+
+  return Array.from(mecanicaEl("mecanicaServicio")?.querySelectorAll('input[name="mecanicaServicios"]:checked')||[])
+
+    .map(x=>({id:x.value,nombre:x.dataset.nombre}));
+
+}
+
 function mecanicaActualizarBoton() {
 
   const boton=mecanicaEl("mecanicaAgendarBtn");
@@ -6732,7 +6802,7 @@ function mecanicaActualizarBoton() {
 
     !mecanicaCliente.vehiculos.some(v=>v.id===mecanicaEl("mecanicaVehiculo")?.value) ||
 
-    !mecanicaEl("mecanicaServicio")?.value ||
+    !mecanicaServiciosSeleccionados().length ||
 
     (mecanicaModalidadCliente()==="domicilio" && !mecanicaEl("mecanicaDireccion")?.value.trim());
 
@@ -6800,19 +6870,47 @@ async function mecanicaCargarVehiculos(uid) {
 
 }
 
-function mecanicaTurnoValido(id,d,fecha,modalidad) {
+function mecanicaDuracionCliente() {
 
-  const hoy=mecanicaAhoraMX();
+  return mecanicaServiciosSeleccionados().length>1 ? 2 : 1;
 
-  return d.fecha===fecha && d.modalidad===modalidad &&
+}
 
-    [1,2,3,4,5].some(n=>id===fecha+"_"+modalidad+"_"+n) &&
+function mecanicaHoraTexto(h) {return String(h).padStart(2,"0")+":00";}
 
-    d.estado==="disponible" && !d.citaId &&
+function mecanicaIdsTurnos(fecha,modalidad) {
 
-    typeof d.hora==="string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(d.hora) &&
+  return [1,2,3,4,5].map(n=>fecha+"_"+modalidad+"_"+n);
 
-    (fecha>hoy.fecha || (fecha===hoy.fecha && d.hora>hoy.hora));
+}
+
+function mecanicaHorariosLibres(reservas,fecha,modalidad,duracion,ahora=mecanicaAhoraMX()) {
+
+  if(!["taller","domicilio"].includes(modalidad) || fecha<ahora.fecha ||
+
+    ![1,2].includes(duracion) || reservas.length>=5) return [];
+
+  const ids=mecanicaIdsTurnos(fecha,modalidad);
+
+  if(reservas.some(r=>!ids.includes(r.id)||r.fecha!==fecha||r.modalidad!==modalidad||
+
+    r.estado!=="reservado"||!Number.isInteger(r.horaInicio)||r.horaInicio<9||
+
+    ![1,2].includes(r.duracion)||r.horaInicio+r.duracion>18)) return [];
+
+  const libres=[];
+
+  for(let hora=9;hora+duracion<=18;hora++){
+
+    if(fecha===ahora.fecha&&mecanicaHoraTexto(hora)<=ahora.hora) continue;
+
+    if(reservas.some(r=>hora<r.horaInicio+r.duracion && r.horaInicio<hora+duracion)) continue;
+
+    libres.push({horaInicio:hora,hora:mecanicaHoraTexto(hora),fin:mecanicaHoraTexto(hora+duracion),duracion});
+
+  }
+
+  return libres;
 
 }
 
@@ -6824,7 +6922,11 @@ function mecanicaEscucharAgenda() {
 
   const modalidad=mecanicaModalidadCliente();
 
+  const duracion=mecanicaDuracionCliente();
+
   if(!select) return;
+
+  const anterior=select.value;
 
   const version=++mecanicaCliente.versionAgenda;
 
@@ -6852,39 +6954,47 @@ function mecanicaEscucharAgenda() {
 
   }
 
-  mecanicaMensajeCliente("Consultando disponibilidad de la cabina...");
+  mecanicaMensajeCliente("Consultando horarios de 09:00 a 18:00...");
 
   const consulta=firestoreQuery(firestoreCollection(db,"mecanicaTurnos"),
 
     firestoreWhere("fecha","==",fecha),firestoreWhere("modalidad","==",modalidad));
 
-  mecanicaCliente.detenerAgenda=firestoreOnSnapshot(consulta,snap=>{
+  mecanicaCliente.detenerAgenda=firestoreOnSnapshot(consulta,{includeMetadataChanges:true},snap=>{
 
     if(version!==mecanicaCliente.versionAgenda) return;
 
-    const anterior=select.value;
+    if(snap.metadata.fromCache) {
 
-    const disponibles=snap.docs.map(x=>({...x.data(),id:x.id}))
+      mecanicaCliente.turnos.clear();select.disabled=true;
 
-      .filter(x=>mecanicaTurnoValido(x.id,x,fecha,modalidad))
+      select.replaceChildren(mecanicaOpcion("","Verificando disponibilidad..."));
 
-      .sort((a,b)=>a.hora.localeCompare(b.hora));
+      mecanicaActualizarBoton();return;
 
-    mecanicaCliente.turnos=new Map(disponibles.map(x=>[x.id,x]));
+    }
+
+    const preferido=select.value||anterior;
+
+    const reservas=snap.docs.map(x=>({...x.data(),id:x.id}));
+
+    const disponibles=mecanicaHorariosLibres(reservas,fecha,modalidad,duracion);
+
+    mecanicaCliente.turnos=new Map(disponibles.map(x=>[String(x.horaInicio),x]));
 
     select.replaceChildren(mecanicaOpcion("",disponibles.length?"Selecciona un horario":"Sin horarios disponibles"));
 
-    disponibles.forEach(x=>select.append(mecanicaOpcion(x.id,x.hora+" h")));
+    disponibles.forEach(x=>select.append(mecanicaOpcion(String(x.horaInicio),x.hora+" a "+x.fin+" h")));
 
     select.disabled=!disponibles.length;
 
-    if(mecanicaCliente.turnos.has(anterior)) select.value=anterior;
+    if(mecanicaCliente.turnos.has(preferido)) select.value=preferido;
 
     mecanicaMensajeCliente(disponibles.length
 
-      ? "Selecciona un horario. La cita queda solicitada hasta que cabina la confirme."
+      ? "Duración: "+duracion+" h. Citas ocupadas: "+reservas.length+" de 5. Cabina confirmará la atención."
 
-      : "No hay horarios habilitados para esta fecha. Elige otra fecha.");
+      : (reservas.length>=5?"Cupo completo: 5 citas para esta fecha.":"No hay horarios libres para la duración seleccionada. Elige otra fecha."));
 
     mecanicaActualizarBoton();
 
@@ -6900,7 +7010,7 @@ function mecanicaEscucharAgenda() {
 
     select.replaceChildren(mecanicaOpcion("","Agenda no disponible"));
 
-    mecanicaMensajeCliente("No fue posible consultar la agenda. Intenta más tarde.");
+    mecanicaMensajeCliente("No fue posible consultar la agenda. Comprueba que esté habilitada en Firebase.");
 
     mecanicaActualizarBoton();
 
@@ -6942,7 +7052,7 @@ function mecanicaEscucharMisCitas(uid) {
 
       const titulo=document.createElement("strong");
 
-      titulo.textContent=[c.fecha,c.hora,c.modalidad==="taller"?"En taller":"A domicilio"].filter(Boolean).join(" · ");
+      titulo.textContent=[c.fecha,c.hora+(c.duracion?" a "+mecanicaHoraTexto(c.horaInicio+c.duracion):""),c.modalidad==="taller"?"En taller":"A domicilio"].filter(Boolean).join(" · ");
 
       const detalle=document.createElement("p");
 
@@ -6978,15 +7088,23 @@ async function mecanicaSolicitarCita() {
 
   const fecha=mecanicaEl("mecanicaFecha").value;
 
-  const turnoId=mecanicaEl("mecanicaHorario").value;
+  const horarioElegido=mecanicaEl("mecanicaHorario").value;
 
   const vehiculoId=mecanicaEl("mecanicaVehiculo").value;
 
   const vehiculo=mecanicaCliente.vehiculos.find(v=>v.id===vehiculoId);
 
-  const servicio=mecanicaEl("mecanicaServicio").value;
+  const seleccion=mecanicaServiciosSeleccionados();
 
-  const turno=mecanicaCliente.turnos.get(turnoId);
+  const servicios=seleccion.map(x=>x.id);
+
+  const servicio=servicios[0]||"";
+
+  const servicioNombre=seleccion.map(x=>x.nombre).join(", ");
+
+  const turno=mecanicaCliente.turnos.get(horarioElegido);
+
+  const duracion=servicios.length>1?2:1;
 
   const direccion=modalidad==="domicilio"?mecanicaEl("mecanicaDireccion").value.trim():"";
 
@@ -6994,7 +7112,7 @@ async function mecanicaSolicitarCita() {
 
   if(!turno || !vehiculo || !servicio || !["taller","domicilio"].includes(modalidad) ||
 
-    !mecanicaTurnoValido(turnoId,turno,fecha,modalidad) || (modalidad==="domicilio"&&!direccion)) {
+    turno.duracion!==duracion || (modalidad==="domicilio"&&!direccion)) {
 
     mecanicaMensajeCliente("Revisa los datos y selecciona un horario disponible."); return;
 
@@ -7006,7 +7124,7 @@ async function mecanicaSolicitarCita() {
 
   }
 
-  if(!window.confirm("¿Solicitar esta cita de mecánica para "+fecha+" a las "+turno.hora+" h? Cabina confirmará la atención.")) return;
+  if(!window.confirm("¿Solicitar "+servicioNombre+" para "+fecha+" a las "+turno.hora+" h? Cabina confirmará la atención y la duración.")) return;
 
   mecanicaCliente.guardando=true;
 
@@ -7018,21 +7136,27 @@ async function mecanicaSolicitarCita() {
 
     const citaRef=firestoreDoc(firestoreCollection(db,"mecanicaCitas"));
 
-    const turnoRef=firestoreDoc(db,"mecanicaTurnos",turnoId);
+    const ids=mecanicaIdsTurnos(fecha,modalidad);
 
     const vehiculoRef=firestoreDoc(db,"usuarios",uid,"vehiculos",vehiculoId);
 
-    const servicioNombre=mecanicaEl("mecanicaServicio").selectedOptions[0].textContent;
-
     await firestoreRunTransaction(db,async tx=>{
 
-      const turnoSnap=await tx.get(turnoRef);
+      const turnosSnap=await Promise.all(ids.map(id=>tx.get(firestoreDoc(db,"mecanicaTurnos",id))));
 
       const vSnap=await tx.get(vehiculoRef);
 
-      if(!turnoSnap.exists() || !mecanicaTurnoValido(turnoId,turnoSnap.data(),fecha,modalidad) ||
+      const reservas=turnosSnap.filter(s=>s.exists()).map(s=>({...s.data(),id:s.id}));
 
-        turnoSnap.data().hora!==turno.hora) throw new Error("El horario ya no está disponible.");
+      const libres=mecanicaHorariosLibres(reservas,fecha,modalidad,duracion);
+
+      const libre=libres.find(x=>x.horaInicio===turno.horaInicio);
+
+      const turnoId=ids.find((id,i)=>!turnosSnap[i].exists());
+
+      if(!libre || !turnoId) throw new Error("El horario o el cupo ya no están disponibles.");
+
+      const turnoRef=firestoreDoc(db,"mecanicaTurnos",turnoId);
 
       if(!vSnap.exists()) throw new Error("El vehículo ya no está registrado.");
 
@@ -7042,15 +7166,15 @@ async function mecanicaSolicitarCita() {
 
       tx.set(citaRef,{
 
-        uidCliente:uid, turnoId, fecha, hora:turno.hora, modalidad, vehiculoId, vehiculoNombre,
+        uidCliente:uid, turnoId, fecha, hora:turno.hora, horaInicio:turno.horaInicio, duracion, modalidad, vehiculoId, vehiculoNombre,
 
-        servicio, servicioNombre, direccion, observaciones, estado:"solicitada",
+        servicio, servicios, servicioNombre, direccion, observaciones, estado:"solicitada",
 
         creadoEn:firestoreServerTimestamp()
 
       });
 
-      tx.update(turnoRef,{estado:"reservado",citaId:citaRef.id,actualizadoEn:firestoreServerTimestamp()});
+      tx.set(turnoRef,{fecha,modalidad,horaInicio:turno.horaInicio,duracion,estado:"reservado",citaId:citaRef.id,creadoEn:firestoreServerTimestamp()});
 
     });
 
@@ -7106,6 +7230,8 @@ function inicializarMecanicaCliente() {
 
     mecanicaCliente.iniciado=true;
 
+    mecanicaInstalarServiciosMultiples();
+
     const fecha=mecanicaEl("mecanicaFecha");
 
     fecha.min=mecanicaAhoraMX().fecha;
@@ -7122,7 +7248,9 @@ function inicializarMecanicaCliente() {
 
     document.querySelectorAll('input[name="mecanicaModalidad"]').forEach(el=>el.addEventListener("change",mecanicaActualizarModalidad));
 
-    ["mecanicaVehiculo","mecanicaServicio","mecanicaHorario","mecanicaDireccion"].forEach(id=>
+    mecanicaEl("mecanicaServicio").addEventListener("change",mecanicaEscucharAgenda);
+
+    ["mecanicaVehiculo","mecanicaHorario","mecanicaDireccion"].forEach(id=>
 
       mecanicaEl(id)?.addEventListener("input",mecanicaActualizarBoton));
 
