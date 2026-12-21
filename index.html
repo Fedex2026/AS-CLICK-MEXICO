@@ -37,6 +37,7 @@
     @media(max-width:700px){.vehiclesPage{padding:18px}.savedVehicleCard{grid-template-columns:60px 1fr}.savedVehicleActions{grid-column:1/-1;align-items:stretch}.vehicleFormGrid{grid-template-columns:1fr}.vehicleForm .fullWidth{grid-column:auto}}
 
     /* AUTOCOMPLETADO GPS - SOLO DESTINO DE GRÚA */
+
     .gruaDestinoSugerencia{display:block;width:100%;border:0;border-bottom:1px solid #edf1f6;background:#fff;padding:11px 12px;text-align:left;color:#243b53;font:inherit;line-height:1.35;cursor:pointer}.gruaDestinoSugerencia:last-child{border-bottom:0}.gruaDestinoSugerencia:hover,.gruaDestinoSugerencia:focus{background:#f5f9ff;outline:none}
 
     /* SELECTOR DE AUXILIO VIAL */
@@ -207,6 +208,42 @@
 
     .legalPage{padding:28px;max-width:1100px;margin:0 auto}.legalIntro{background:#fff;border:1px solid #dce5f0;border-radius:14px;padding:22px;margin:18px 0;line-height:1.6;color:#536980}.legalIntro h2{margin-top:0;color:#092b52}.legalDocuments{display:grid;gap:14px}.legalDocument{background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:0 20px}.legalDocument summary{cursor:pointer;padding:18px 0;font-weight:800;color:#092b52}.legalDocumentContent{padding:0 0 20px;color:#536980;line-height:1.65}.legalDocumentContent h3{color:#092b52;margin-top:20px}.legalFooter{padding:24px 18px 100px;text-align:center;color:#62758c;font-size:13px}.legalFooter button{border:0;background:transparent;color:#1265d6;font-weight:700;cursor:pointer;margin:4px 8px}.serviceLegalNotice{margin-top:16px;padding:12px 14px;border-radius:10px;background:#f5f9ff;border:1px solid #d8e5f5;color:#536980;font-size:13px;line-height:1.5}@media(max-width:700px){.legalPage{padding:18px}}
 
+    /* MÓDULO MECÁNICA AS CLICK */
+
+    .mecanicaPage{padding:28px;max-width:1100px;margin:0 auto}
+
+    .mecanicaPage .mecanicaOpciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+
+    .mecanicaPage .mecanicaOpcion{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:18px;cursor:pointer;color:#092b52}
+
+    .mecanicaPage .mecanicaOpcion:has(input:checked){border-color:#1f6fe5;box-shadow:0 0 0 2px #e5efff}
+
+    .mecanicaPage .mecanicaOpcion input{accent-color:#1f6fe5}
+
+    .mecanicaPage .mecanicaOpcion strong,.mecanicaPage .mecanicaOpcion small{display:block}
+
+    .mecanicaPage .mecanicaOpcion small{margin-top:8px;line-height:1.5;color:#536980}
+
+    .mecanicaPage .mecanicaPanel{background:#fff;border:1px solid #dce5f0;border-radius:12px;padding:20px;margin:16px 0}
+
+    .mecanicaPage .mecanicaPanel h2{color:#092b52;margin:0 0 16px;font-size:20px}
+
+    .mecanicaPage .mecanicaCampos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+    .mecanicaPage .mecanicaCampos label{display:flex;flex-direction:column;gap:7px;color:#536980;font-weight:600;font-size:14px}
+
+    .mecanicaPage .mecanicaCampos input,.mecanicaPage .mecanicaCampos select,.mecanicaPage .mecanicaCampos textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cbd7e5;padding:11px;border-radius:8px;background:#fff;font:inherit;color:#092b52}
+
+    .mecanicaPage .mecanicaCompleto{grid-column:1/-1}
+
+    .mecanicaPage .mecanicaMensaje{color:#536980;line-height:1.5;font-size:14px;margin:14px 0}
+
+    .mecanicaPage button:disabled{opacity:.55;cursor:not-allowed}
+
+    .mecanicaPage [hidden]{display:none!important}
+
+    @media(max-width:700px){.mecanicaPage{padding:16px 12px 96px}.mecanicaPage .mecanicaOpciones,.mecanicaPage .mecanicaCampos{grid-template-columns:1fr}.mecanicaPage .mecanicaPanel{padding:16px}}
+
   </style>
 
 </head>
@@ -288,6 +325,24 @@
           <span>▣</span>
 
           Vehículos
+
+        </button>
+
+        <button
+
+          type="button"
+
+          class="navItem"
+
+          data-section="mecanica"
+
+          onclick="cambiarSeccion('mecanica', this)"
+
+        >
+
+          <span>⚙</span>
+
+          Mecánica
 
         </button>
 
@@ -1354,6 +1409,148 @@
               <b>Cargando vehículos...</b>
 
             </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- MECÁNICA -->
+
+      <section class="pageSection" id="seccion-mecanica">
+
+        <div class="mecanicaPage">
+
+          <div class="sectionTitleRow">
+
+            <div>
+
+              <h1>Mecánica</h1>
+
+              <p>Elige el tipo de atención y solicita una cita.</p>
+
+            </div>
+
+          </div>
+
+          <div class="mecanicaOpciones" role="group" aria-label="Tipo de atención">
+
+            <label class="mecanicaOpcion">
+
+              <input type="radio" name="mecanicaModalidad" value="taller" checked>
+
+              <span>
+
+                <strong>En taller</strong>
+
+                <small>Naucalpan. Atención con cita previa, sujeta a disponibilidad.</small>
+
+                <small>Beneficios de mantenimiento, diagnóstico y escaneo según membresía vigente.</small>
+
+              </span>
+
+            </label>
+
+            <label class="mecanicaOpcion">
+
+              <input type="radio" name="mecanicaModalidad" value="domicilio">
+
+              <span>
+
+                <strong>A domicilio</strong>
+
+                <small>Desde $500 MXN en zonas céntricas de Naucalpan, Tlalnepantla y Atizapán.</small>
+
+                <small>Fuera de cobertura: $30 MXN por kilómetro adicional.</small>
+
+              </span>
+
+            </label>
+
+          </div>
+
+          <div class="mecanicaPanel">
+
+            <h2>Agendar cita</h2>
+
+            <form id="mecanicaCitaForm">
+
+              <div class="mecanicaCampos">
+
+                <label>Vehículo
+
+                  <select id="mecanicaVehiculo" required disabled>
+
+                    <option value="">Pendiente de conectar vehículos</option>
+
+                  </select>
+
+                </label>
+
+                <label>Servicio
+
+                  <select id="mecanicaServicio" required>
+
+                    <option value="">Selecciona un servicio</option>
+
+                    <option value="afinacion">Afinación</option>
+
+                    <option value="frenos">Frenos</option>
+
+                    <option value="aceite">Cambio de aceite</option>
+
+                    <option value="diagnostico">Diagnóstico y escaneo</option>
+
+                    <option value="otro">Otra reparación</option>
+
+                  </select>
+
+                </label>
+
+                <label>Fecha
+
+                  <input id="mecanicaFecha" type="date" required>
+
+                </label>
+
+                <label>Horario
+
+                  <select id="mecanicaHorario" required disabled>
+
+                    <option value="">Disponibilidad pendiente</option>
+
+                  </select>
+
+                </label>
+
+                <label class="mecanicaCompleto" id="mecanicaDomicilioCampo" hidden>Dirección del servicio
+
+                  <textarea id="mecanicaDireccion" rows="2" disabled></textarea>
+
+                </label>
+
+                <label class="mecanicaCompleto">Observaciones
+
+                  <textarea id="mecanicaObservaciones" rows="3" placeholder="Describe qué necesita tu vehículo"></textarea>
+
+                </label>
+
+              </div>
+
+              <p id="mecanicaDisponibilidad" class="mecanicaMensaje" role="status">Las reservas estarán habilitadas al conectar el calendario con la cabina.</p>
+
+              <button id="mecanicaAgendarBtn" type="button" class="primaryActionButton" disabled>Solicitar cita</button>
+
+            </form>
+
+          </div>
+
+          <div class="mecanicaPanel">
+
+            <h2>Mis citas</h2>
+
+            <div id="mecanicaMisCitas" class="mecanicaMensaje">La consulta de citas estará disponible al activar el módulo.</div>
 
           </div>
 
@@ -2706,11 +2903,17 @@
               <span>Destino</span>
 
               <div id="gruaDestinoAutocomplete" style="position:relative;">
+
                 <div style="display:flex;gap:8px;align-items:stretch;">
+
                   <input id="gruaDestino" type="text" maxlength="220" required placeholder="Escribe dirección, taller, corralón o destino final" autocomplete="off" style="flex:1;min-width:0;">
+
                   <button id="gruaDestinoGpsBtn" type="button" title="Usar mi ubicación actual como destino" style="border:1px solid #cbd7e5;background:#fff;border-radius:8px;padding:0 12px;cursor:pointer;font-size:18px;">📍</button>
+
                 </div>
+
                 <div id="gruaDestinoSugerencias" hidden style="position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:5000;background:#fff;border:1px solid #cbd7e5;border-radius:10px;box-shadow:0 12px 28px rgba(5,43,92,.16);overflow:hidden;"></div>
+
               </div>
 
             </label>
