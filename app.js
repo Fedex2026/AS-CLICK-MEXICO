@@ -6790,6 +6790,196 @@ function mecanicaServiciosSeleccionados() {
 
 }
 
+// Ubicación y presupuesto orientativo: 5 km desde el palacio municipal más cercano.
+
+const MECANICA_WHATSAPP_JEFE="525543256343";
+
+const MECANICA_CENTROS=[
+
+  {nombre:"Naucalpan",lat:19.47872492,lng:-99.23391349},
+
+  {nombre:"Tlalnepantla",lat:19.53862,lng:-99.19525},
+
+  {nombre:"Atizapán",lat:19.54303,lng:-99.23526}
+
+];
+
+function mecanicaDistanciaKm(lat,lng,c) {
+
+  const rad=n=>n*Math.PI/180;
+
+  const a=Math.sin(rad(c.lat-lat)/2)**2+Math.cos(rad(lat))*Math.cos(rad(c.lat))*Math.sin(rad(c.lng-lng)/2)**2;
+
+  return 6371*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,a))));
+
+}
+
+function mecanicaCotizarUbicacion(lat,lng) {
+
+  if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return null;
+
+  const cercano=MECANICA_CENTROS.map(c=>({nombre:c.nombre,distancia:mecanicaDistanciaKm(lat,lng,c)})).sort((a,b)=>a.distancia-b.distancia)[0];
+
+  const distanciaCentroCentKm=Math.round(cercano.distancia*100);
+
+  const kmExtraCentKm=Math.max(0,distanciaCentroCentKm-500);
+
+  return {latitud:lat,longitud:lng,centro:cercano.nombre,distanciaCentroCentKm,kmExtraCentKm,visitaCentavos:50000+30*kmExtraCentKm};
+
+}
+
+function mecanicaMonedaCentavos(n) {
+
+  return (n/100).toLocaleString("es-MX",{style:"currency",currency:"MXN"});
+
+}
+
+function mecanicaUbicacionFormulario(){
+
+  const valor=mecanicaEl("mecanicaCoordenadas")?.value.trim()||"";
+
+  const m=valor.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+
+  return m?mecanicaCotizarUbicacion(Number(m[1]),Number(m[2])):null;
+
+}
+
+function mecanicaActualizarCotizacion(){
+
+  const u=mecanicaUbicacionFormulario();
+
+  const el=mecanicaEl("mecanicaTarifaEstimada");
+
+  if(el)el.textContent=u?
+
+    "Visita estimada: "+mecanicaMonedaCentavos(u.visitaCentavos)+" MXN. Centro de referencia: "+u.centro+
+
+    ". Distancia adicional en línea recta: "+(u.kmExtraCentKm/100).toFixed(2)+" km. Cabina confirma cobertura, ruta y precio final.":
+
+    "Añade la ubicación exacta donde se realizará el servicio.";
+
+  mecanicaActualizarBoton();
+
+}
+
+function mecanicaInstalarUbicacion(){
+
+  if(mecanicaEl("mecanicaUbicacionCampo"))return;
+
+  const campo=mecanicaEl("mecanicaDomicilioCampo");
+
+  if(!campo)return;
+
+  const caja=document.createElement("div");
+
+  caja.className="mecanicaCompleto";caja.id="mecanicaUbicacionCampo";caja.hidden=true;
+
+  caja.style.cssText="padding:12px;border:1px solid #cbd7e5;border-radius:8px";
+
+  caja.innerHTML=`<label for="mecanicaCoordenadas">Ubicación del servicio (latitud, longitud)</label>
+
+    <input id="mecanicaCoordenadas" type="text" placeholder="19.48, -99.23" maxlength="80" autocomplete="off" disabled>
+
+    <button id="mecanicaGpsBtn" type="button" style="padding:9px;border:1px solid #1f6fe5;background:#fff;color:#1356ab;border-radius:7px;margin:8px 0">Usar mi ubicación actual</button>
+
+    <small style="display:block">Usa GPS solo si estás en el lugar del servicio. Si no, copia las coordenadas del domicilio desde Google Maps.</small>
+
+    <p id="mecanicaTarifaEstimada" role="status" style="margin-top:10px;font-weight:600"></p>`;
+
+  campo.after(caja);
+
+  mecanicaEl("mecanicaCoordenadas").addEventListener("input",mecanicaActualizarCotizacion);
+
+  mecanicaEl("mecanicaGpsBtn").addEventListener("click",()=>{
+
+    if(!navigator.geolocation){mecanicaEl("mecanicaTarifaEstimada").textContent="GPS no disponible. Escribe las coordenadas del domicilio.";return;}
+
+    const input=mecanicaEl("mecanicaCoordenadas");
+
+    const usuario=usuarioActual?.uid;
+
+    mecanicaEl("mecanicaTarifaEstimada").textContent="Obteniendo ubicación...";
+
+    navigator.geolocation.getCurrentPosition(p=>{
+
+      if(usuarioActual?.uid!==usuario || mecanicaModalidadCliente()!=="domicilio")return;
+
+      input.value=p.coords.latitude.toFixed(6)+", "+p.coords.longitude.toFixed(6);
+
+      mecanicaActualizarCotizacion();
+
+    },()=>{
+
+      mecanicaEl("mecanicaTarifaEstimada").textContent="No pudimos obtener GPS. Escribe las coordenadas de Google Maps.";
+
+    },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+
+  });
+
+}
+
+function mecanicaWhatsAppCita(c) {
+
+  const domicilio=c.modalidad==="domicilio";
+
+  const u=c.ubicacionMecanica;
+
+  const lineas=[
+
+    "AS CLICK | CITA "+(domicilio?"A DOMICILIO":"EN TALLER"),
+
+    "Referencia: "+c.id,
+
+    "Fecha: "+c.fecha,
+
+    "Horario: "+c.hora+" a "+mecanicaHoraTexto(Number(c.horaInicio)+Number(c.duracion))+" h",
+
+    "Cliente: "+(perfilActual.nombre||"Sin nombre"),
+
+    "Teléfono: "+(perfilActual.telefono||"No registrado"),
+
+    "Vehículo/placas: "+c.vehiculoNombre,
+
+    "Servicios: "+(c.servicioNombre||c.servicio),
+
+    "Duración: "+c.duracion+" h",
+
+    ...(domicilio?[
+
+      "Dirección: "+c.direccion,
+
+      "Ubicación: "+(u?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(u.latitud+","+u.longitud):"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.direccion)),
+
+      "Visita estimada: "+(u?mecanicaMonedaCentavos(u.visitaCentavos)+" MXN; cobertura y ruta a confirmar":"A confirmar por cabina")
+
+    ]:[]),
+
+    ...(c.observaciones?["Observaciones: "+c.observaciones]:[]),
+
+    "Estado: "+(c.estado==="confirmada"?"Confirmada":"Solicitada, pendiente de confirmación"),
+
+    "Por favor verificar la cita en ADMIN antes de atender."
+
+  ];
+
+  return "https://wa.me/"+MECANICA_WHATSAPP_JEFE+"?text="+encodeURIComponent(lineas.join("\n"));
+
+}
+
+function mecanicaEnlaceWhatsApp(c){
+
+  const enlace=document.createElement("a");
+
+  enlace.href=mecanicaWhatsAppCita(c);enlace.target="_blank";enlace.rel="noopener noreferrer";
+
+  enlace.textContent="Enviar cita por WhatsApp al mecánico";
+
+  enlace.style.cssText="display:inline-block;margin:10px 0;padding:9px 12px;background:#17804a;color:#fff;border-radius:8px;text-decoration:none;font-weight:700";
+
+  return enlace;
+
+}
+
 function mecanicaActualizarBoton() {
 
   const boton=mecanicaEl("mecanicaAgendarBtn");
@@ -6804,7 +6994,7 @@ function mecanicaActualizarBoton() {
 
     !mecanicaServiciosSeleccionados().length ||
 
-    (mecanicaModalidadCliente()==="domicilio" && !mecanicaEl("mecanicaDireccion")?.value.trim());
+    (mecanicaModalidadCliente()==="domicilio" && (!mecanicaEl("mecanicaDireccion")?.value.trim() || !mecanicaUbicacionFormulario()));
 
 }
 
@@ -7040,6 +7230,10 @@ function mecanicaEscucharMisCitas(uid) {
 
     lista.replaceChildren();
 
+    const reciente=mecanicaEl("mecanicaWhatsAppReciente");
+
+    if(reciente && !citas.some(c=> c.id===reciente.dataset.citaId && ["solicitada","confirmada"].includes(c.estado)))reciente.remove();
+
     if(!citas.length) {lista.textContent="Todavía no tienes citas de mecánica."; return;}
 
     const estados={solicitada:"Pendiente de confirmación",confirmada:"Confirmada",en_proceso:"En atención",finalizada:"Finalizada",cancelada:"Cancelada",rechazada:"No autorizada"};
@@ -7068,6 +7262,22 @@ function mecanicaEscucharMisCitas(uid) {
 
       fila.append(titulo,detalle);
 
+      if(c.modalidad==="domicilio" && c.ubicacionMecanica){
+
+        const tarifa=document.createElement("p");
+
+        tarifa.textContent="Visita estimada: "+mecanicaMonedaCentavos(c.ubicacionMecanica.visitaCentavos)+" MXN, sujeta a confirmación.";
+
+        fila.append(tarifa);
+
+      }
+
+      if(c.estado==="cancelada" && c.motivoCancelacion){
+
+        const motivo=document.createElement("p");motivo.textContent="Motivo: "+c.motivoCancelacion;fila.append(motivo);
+
+      }
+
       if(c.estado==="cancelada" && c.fechaCancelacion?.toDate) {
 
         const fechaCancelada=document.createElement("small");
@@ -7090,7 +7300,7 @@ function mecanicaEscucharMisCitas(uid) {
 
         cancelar.addEventListener("click",()=>mecanicaCancelarCitaCliente(c.id,cancelar));
 
-        fila.append(cancelar);
+        fila.append(cancelar,mecanicaEnlaceWhatsApp(c));
 
       }
 
@@ -7222,9 +7432,11 @@ async function mecanicaSolicitarCita() {
 
   const observaciones=mecanicaEl("mecanicaObservaciones").value.trim();
 
+  const ubicacionMecanica=modalidad==="domicilio"?mecanicaUbicacionFormulario():null;
+
   if(!turno || !vehiculo || !servicio || !["taller","domicilio"].includes(modalidad) ||
 
-    turno.duracion!==duracion || (modalidad==="domicilio"&&!direccion)) {
+    turno.duracion!==duracion || (modalidad==="domicilio"&&(!direccion||!ubicacionMecanica))) {
 
     mecanicaMensajeCliente("Revisa los datos y selecciona un horario disponible."); return;
 
@@ -7252,6 +7464,8 @@ async function mecanicaSolicitarCita() {
 
     const vehiculoRef=firestoreDoc(db,"usuarios",uid,"vehiculos",vehiculoId);
 
+    let citaGuardada;
+
     await firestoreRunTransaction(db,async tx=>{
 
       const turnosSnap=await Promise.all(ids.map(id=>tx.get(firestoreDoc(db,"mecanicaTurnos",id))));
@@ -7276,15 +7490,19 @@ async function mecanicaSolicitarCita() {
 
       const vehiculoNombre=[v.marca,v.subMarca||v.modelo,v.placas].filter(Boolean).join(" · ").slice(0,200);
 
-      tx.set(citaRef,{
+      citaGuardada={
 
         uidCliente:uid, turnoId, fecha, hora:turno.hora, horaInicio:turno.horaInicio, duracion, modalidad, vehiculoId, vehiculoNombre,
 
         servicio, servicios, servicioNombre, direccion, observaciones, estado:"solicitada",
 
+        ...(ubicacionMecanica?{ubicacionMecanica}:{}),
+
         creadoEn:firestoreServerTimestamp()
 
-      });
+      };
+
+      tx.set(citaRef,citaGuardada);
 
       tx.set(turnoRef,{fecha,modalidad,horaInicio:turno.horaInicio,duracion,estado:"reservado",citaId:citaRef.id,creadoEn:firestoreServerTimestamp()});
 
@@ -7296,7 +7514,19 @@ async function mecanicaSolicitarCita() {
 
     mecanicaMensajeCliente("Cita solicitada correctamente. Espera la confirmación de cabina.");
 
-    mostrarModal("✓","Cita solicitada","Tu cita quedó registrada. Consulta el estado en Mis citas.");
+    mostrarModal("✓","Cita solicitada","Tu cita quedó registrada. Cierra este aviso y pulsa Enviar cita por WhatsApp en el formulario o en Mis citas.");
+
+    if(usuarioActual?.uid===uid){
+
+      const anterior=mecanicaEl("mecanicaWhatsAppReciente");anterior?.remove();
+
+      const enlace=mecanicaEnlaceWhatsApp({...citaGuardada,id:citaRef.id});
+
+      enlace.id="mecanicaWhatsAppReciente";enlace.dataset.citaId=citaRef.id;
+
+      mecanicaEl("mecanicaAgendarBtn").after(enlace);
+
+    }
 
   } catch(e) {
 
@@ -7330,6 +7560,16 @@ function mecanicaActualizarModalidad() {
 
   if(direccion) {direccion.disabled=!domicilio;direccion.required=domicilio;direccion.maxLength=500;}
 
+  const ubicacion=mecanicaEl("mecanicaUbicacionCampo");
+
+  if(ubicacion)ubicacion.hidden=!domicilio;
+
+  const coordenadas=mecanicaEl("mecanicaCoordenadas");
+
+  if(coordenadas){coordenadas.disabled=!domicilio;coordenadas.required=domicilio;}
+
+  mecanicaActualizarCotizacion();
+
   mecanicaEscucharAgenda();
 
 }
@@ -7343,6 +7583,8 @@ function inicializarMecanicaCliente() {
     mecanicaCliente.iniciado=true;
 
     mecanicaInstalarServiciosMultiples();
+
+    mecanicaInstalarUbicacion();
 
     const fecha=mecanicaEl("mecanicaFecha");
 
@@ -7376,6 +7618,14 @@ function inicializarMecanicaCliente() {
 
   const uid=usuarioActual.uid;
 
+  if(mecanicaCliente.uid!==uid){
+
+    mecanicaEl("mecanicaWhatsAppReciente")?.remove();
+
+    if(mecanicaEl("mecanicaCoordenadas"))mecanicaEl("mecanicaCoordenadas").value="";
+
+  }
+
   mecanicaCliente.uid=uid;
 
   mecanicaCargarVehiculos(uid);
@@ -7388,6 +7638,8 @@ function inicializarMecanicaCliente() {
 
 function cerrarEscuchasMecanicaCliente() {
 
+  mecanicaEl("mecanicaWhatsAppReciente")?.remove();
+
   ++mecanicaCliente.versionAgenda;
 
   mecanicaCliente.detenerAgenda?.(); mecanicaCliente.detenerAgenda=null;
@@ -7397,3 +7649,4 @@ function cerrarEscuchasMecanicaCliente() {
   mecanicaCliente.turnos.clear();
 
 }
+
