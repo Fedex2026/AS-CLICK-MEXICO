@@ -6682,7 +6682,7 @@ document.addEventListener("change", event => {
 
 const mecanicaCliente = {
 
-  iniciado: false, guardando: false, uid: "", vehiculos: [],
+  iniciado: false, guardando: false, uid: "", vehiculos: [], cancelando: new Set(),
 
   turnos: new Map(), detenerAgenda: null, detenerCitas: null, versionAgenda: 0
 
@@ -7034,7 +7034,7 @@ function mecanicaEscucharMisCitas(uid) {
 
     if(mecanicaCliente.uid!==uid) return;
 
-    const citas=snap.docs.map(x=>x.data()).sort((a,b)=>
+    const citas=snap.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>
 
       (String(b.fecha||"")+" "+String(b.hora||"")).localeCompare(String(a.fecha||"")+" "+String(a.hora||"")));
 
@@ -7056,11 +7056,45 @@ function mecanicaEscucharMisCitas(uid) {
 
       const detalle=document.createElement("p");
 
-      detalle.textContent=[c.servicioNombre||c.servicio,c.vehiculoNombre,estados[c.estado]||"Consultar con cabina"].filter(Boolean).join(" · ");
+      const estado=c.estado==="cancelada"
+
+        ? (c.canceladaPor==="cliente"?"Cancelada por cliente":c.canceladaPor==="admin"?"Cancelada por cabina":"Cancelada")
+
+        : (estados[c.estado]||"Consultar con cabina");
+
+      detalle.textContent=[c.servicioNombre||c.servicio,c.vehiculoNombre,estado].filter(Boolean).join(" · ");
 
       detalle.style.margin="6px 0 0";
 
-      fila.append(titulo,detalle); lista.append(fila);
+      fila.append(titulo,detalle);
+
+      if(c.estado==="cancelada" && c.fechaCancelacion?.toDate) {
+
+        const fechaCancelada=document.createElement("small");
+
+        fechaCancelada.textContent="Cancelación: "+c.fechaCancelacion.toDate().toLocaleString("es-MX",{timeZone:"America/Mexico_City"});
+
+        fila.append(fechaCancelada);
+
+      }
+
+      if(["solicitada","confirmada"].includes(c.estado)) {
+
+        const cancelar=document.createElement("button");
+
+        cancelar.type="button"; cancelar.textContent="Cancelar cita";
+
+        cancelar.style.cssText="display:block;margin-top:10px;padding:8px 12px;border:1px solid #c82431;border-radius:8px;background:#fff;color:#c82431;cursor:pointer;font:inherit;font-weight:700";
+
+        cancelar.disabled=mecanicaCliente.cancelando.has(c.id);
+
+        cancelar.addEventListener("click",()=>mecanicaCancelarCitaCliente(c.id,cancelar));
+
+        fila.append(cancelar);
+
+      }
+
+      lista.append(fila);
 
     });
 
@@ -7071,6 +7105,84 @@ function mecanicaEscucharMisCitas(uid) {
     if(mecanicaCliente.uid===uid) lista.textContent="No fue posible consultar tus citas.";
 
   });
+
+}
+
+async function mecanicaCancelarCitaCliente(citaId,boton) {
+
+  if(!usuarioActual || !db || !firestoreRunTransaction || mecanicaCliente.cancelando.has(citaId)) return;
+
+  if(!window.confirm("¿Cancelar esta cita de mecánica? El horario se liberará y la cita quedará en tu historial.")) return;
+
+  const uid=usuarioActual.uid;
+
+  mecanicaCliente.cancelando.add(citaId);
+
+  if(boton) boton.disabled=true;
+
+  try {
+
+    const citaRef=firestoreDoc(db,"mecanicaCitas",citaId);
+
+    await firestoreRunTransaction(db,async tx=>{
+
+      const citaSnap=await tx.get(citaRef);
+
+      if(!citaSnap.exists()) throw new Error("La cita ya no existe.");
+
+      const c=citaSnap.data();
+
+      if(c.uidCliente!==uid || !["solicitada","confirmada"].includes(c.estado))
+
+        throw new Error("Esta cita ya no se puede cancelar desde el cliente. Consulta con cabina.");
+
+      if(!mecanicaIdsTurnos(c.fecha,c.modalidad).includes(c.turnoId))
+
+        throw new Error("No se pudo verificar el horario de esta cita.");
+
+      const turnoRef=firestoreDoc(db,"mecanicaTurnos",c.turnoId);
+
+      const turnoSnap=await tx.get(turnoRef);
+
+      if(!turnoSnap.exists()) throw new Error("No se encontró el turno de la cita. Consulta con cabina.");
+
+      const t=turnoSnap.data();
+
+      if(t.citaId!==citaId || t.estado!=="reservado" || t.fecha!==c.fecha ||
+
+        t.modalidad!==c.modalidad || t.horaInicio!==c.horaInicio || t.duracion!==c.duracion)
+
+        throw new Error("El turno no coincide con tu cita. Consulta con cabina.");
+
+      tx.update(citaRef,{
+
+        estado:"cancelada",canceladaPor:"cliente",fechaCancelacion:firestoreServerTimestamp(),
+
+        actualizadoEn:firestoreServerTimestamp()
+
+      });
+
+      tx.delete(turnoRef);
+
+    });
+
+    mostrarModal("✓","Cita cancelada","La cita se canceló y el horario quedó liberado. Puedes consultarla en tu historial.");
+
+  } catch(e) {
+
+    console.error("Mecánica: error cancelando cita",e);
+
+    mostrarModal("⚠","No se canceló la cita",e.code==="permission-denied"?
+
+      "No fue posible autorizar la cancelación. Comunícate con cabina.":(e.message||"Revisa tu conexión."));
+
+  } finally {
+
+    mecanicaCliente.cancelando.delete(citaId);
+
+    if(boton) boton.disabled=false;
+
+  }
 
 }
 
@@ -7285,4 +7397,3 @@ function cerrarEscuchasMecanicaCliente() {
   mecanicaCliente.turnos.clear();
 
 }
-
